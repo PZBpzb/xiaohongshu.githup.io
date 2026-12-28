@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F2E8">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="春节走亲戚礼物测评：6 道单选题，按预算、亲戚类型和偏好生成 3 款伴手礼清单，附避雷提醒与加分话术。">
+<title>春节走亲戚礼物测评｜一键选出合适伴手礼</title>
+<style>
+:root{
+  --paper:#F7F2E8;
+  --paper-deep:#EFE6D6;
+  --card:#FFFDF8;
+  --card-soft:#FBF7EF;
+  --ink:#28231E;
+  --ink-soft:#62594F;
+  --muted:#93897D;
+  --red:#A4402F;
+  --red-deep:#7E2E22;
+  --red-soft:#F7E8E1;
+  --red-line:#DDB5A8;
+  --gold:#AD8750;
+  --gold-soft:#F0E4D1;
+  --sage:#3F6357;
+  --sage-soft:#EEF3EF;
+  --sage-line:#D5E0D7;
+  --line:rgba(72,54,35,.13);
+  --line-strong:rgba(72,54,35,.22);
+  --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","Noto Serif CJK SC","STZhongsong","SimSun",serif;
+  --sans:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --shadow-soft:0 12px 34px rgba(77,54,27,.06);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  min-width:320px;
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.7;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(900px 420px at 88% -8%, rgba(164,64,47,.075), transparent 62%),
+    radial-gradient(680px 420px at -10% 32%, rgba(173,135,80,.09), transparent 64%),
+    linear-gradient(180deg,#F9F4EB 0%,#F5EFE4 52%,#F7F2E8 100%);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+[hidden]{display:none !important}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.page{width:100%;max-width:920px;margin:0 auto;padding:0 20px 34px}
+main,.usage,.site-footer{max-width:848px;margin-left:auto;margin-right:auto}
+
+/* 顶部标题区 */
+.hero{position:relative;overflow:hidden;margin:0 -20px;padding:28px 20px 30px;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;right:-120px;top:-150px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(164,64,47,.10) 0%,rgba(164,64,47,0) 68%);pointer-events:none}
+.hero-inner{position:relative;z-index:1;max-width:848px;margin:0 auto}
+.hero-watermark{position:absolute;z-index:0;right:6px;bottom:-54px;font-family:var(--serif);font-size:190px;font-weight:700;line-height:1;color:rgba(164,64,47,.045);pointer-events:none;user-select:none}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:24px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid rgba(164,64,47,.22);border-radius:999px;background:rgba(255,253,248,.58);color:var(--red-deep);font-size:12px;font-weight:600;line-height:1.4;letter-spacing:.12em}
+.eyebrow i{flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(164,64,47,.12)}
+.seal{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;width:44px;height:52px;border-radius:10px 10px 10px 3px;background:var(--red);color:#FFF7EC;font-family:var(--serif);font-size:16px;font-weight:700;line-height:1.16;transform:rotate(3deg);box-shadow:inset 0 0 0 2px rgba(255,247,236,.34),0 6px 16px rgba(126,46,34,.18)}
+.hero h1{margin:0;font-family:var(--serif);font-weight:700;color:var(--ink)}
+.h1-top{display:block;font-size:clamp(20px,5.6vw,28px);font-weight:600;line-height:1.45;letter-spacing:.05em;color:var(--ink-soft)}
+.h1-top .bar{color:var(--red);margin-left:2px;font-weight:500}
+.h1-main{display:block;margin-top:5px;font-size:clamp(32px,8.8vw,54px);line-height:1.28;letter-spacing:.015em}
+.h1-main em{position:relative;z-index:0;display:inline-block;font-style:normal;color:var(--red-deep)}
+.h1-main em::after{content:"";position:absolute;z-index:-1;left:1%;right:1%;bottom:4px;height:.28em;border-radius:999px;background:linear-gradient(90deg,rgba(173,135,80,.36),rgba(164,64,47,.14))}
+.hero-sub{margin:18px 0 0;font-size:clamp(14px,3.8vw,16px);line-height:1.8;letter-spacing:.025em;color:var(--ink-soft)}
+.hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px;margin-top:21px;font-size:12px;line-height:1.5;letter-spacing:.04em;color:var(--ink-soft)}
+.hero-meta i{width:3px;height:3px;border-radius:50%;background:var(--gold)}
+
+/* 简介 */
+.intro{margin-top:22px}
+.intro-card{position:relative;display:flex;gap:12px;overflow:hidden;padding:19px 19px 19px 22px;border:1px solid var(--line);border-radius:18px;background:rgba(255,253,248,.82);box-shadow:var(--shadow-soft)}
+.intro-card::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,var(--red),var(--gold))}
+.intro-mark{flex:0 0 auto;margin-top:1px;font-family:Georgia,var(--serif);font-size:38px;line-height:.92;color:var(--red);opacity:.85}
+.intro-card p{margin:0;font-size:14.5px;line-height:1.9;letter-spacing:.02em;color:var(--ink-soft)}
+.intro-card strong{font-weight:600;color:var(--ink)}
+
+/* 通用栏目标题 */
+.kicker{display:block;margin-bottom:6px;font-family:Georgia,"Times New Roman",serif;font-size:10.5px;font-weight:700;line-height:1.4;letter-spacing:.2em;color:var(--gold)}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:15px}
+.section-head h2{margin:0;font-family:var(--serif);font-size:clamp(21px,5.3vw,28px);font-weight:700;line-height:1.35;letter-spacing:.02em;color:var(--ink)}
+
+/* 测评模块 */
+.quiz-section{margin-top:32px}
+.quiz-head{flex-wrap:wrap;gap:12px 20px}
+.quiz-head-copy{min-width:0}
+.progress-box{flex:0 0 auto;width:176px;padding-bottom:3px}
+.progress-text{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:7px;font-size:11.5px;line-height:1.4;letter-spacing:.04em;color:var(--muted)}
+.progress-text strong{font-family:Georgia,var(--serif);font-size:14px;font-weight:700;color:var(--red-deep);letter-spacing:.02em}
+.progress-track{height:4px;overflow:hidden;border-radius:999px;background:#E7DDCD}
+.progress-track i{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--gold),var(--red));transition:width .22s ease}
+.question{min-width:0;margin:0 0 12px;padding:16px 14px 15px;border:1px solid var(--line);border-radius:18px;background:rgba(255,253,248,.8);box-shadow:0 6px 20px rgba(77,54,27,.035)}
+.question legend{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;float:left;width:100%;margin:0;padding:0}
+.q-no{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:29px;height:22px;padding:0 6px;border-radius:7px;background:var(--red-soft);color:var(--red-deep);font-family:Georgia,var(--serif);font-size:11.5px;font-weight:700;line-height:1;letter-spacing:.04em;transform:translateY(-1px)}
+.q-title{font-size:16px;font-weight:700;line-height:1.45;letter-spacing:.02em;color:var(--ink)}
+.q-note{margin-left:auto;padding-left:8px;font-size:12px;font-weight:400;line-height:1.5;letter-spacing:.02em;color:var(--muted)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;clear:both;margin-top:13px}
+.opt{position:relative;min-width:0}
+.opt input{position:absolute;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+.opt label{display:flex;align-items:center;gap:9px;width:100%;height:100%;min-height:51px;padding:9px 11px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.54);cursor:pointer;transition:background-color .16s ease,border-color .16s ease,transform .12s ease,box-shadow .16s ease;-webkit-user-select:none;user-select:none}
+.opt label:hover{border-color:var(--line-strong);background:#FFFDF8}
+.opt label:active{transform:scale(.985)}
+.opt input:focus-visible + label{outline:2px solid var(--red);outline-offset:2px}
+.opt input:checked + label{border-color:var(--red);background:var(--red-soft);box-shadow:inset 0 0 0 1px rgba(164,64,47,.13)}
+.opt-dot{position:relative;flex:0 0 auto;width:17px;height:17px;border:1.5px solid #C8BCAC;border-radius:50%;transition:border-color .16s ease,background-color .16s ease}
+.opt input:checked + label .opt-dot{border-color:var(--red);background:var(--red)}
+.opt input:checked + label .opt-dot::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:#FFF9F2;transform:translate(-50%,-50%)}
+.opt-copy{display:flex;flex-direction:column;gap:1px;min-width:0}
+.opt-copy strong{font-size:14px;font-weight:600;line-height:1.42;letter-spacing:.01em;color:var(--ink)}
+.opt-copy small{font-size:11.5px;line-height:1.35;color:var(--muted)}
+.opt input:checked + label .opt-copy strong{color:var(--red-deep)}
+.submit-row{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:18px;padding:16px 16px 16px 20px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,#FFFDF8,#FAF3E8);box-shadow:var(--shadow-soft)}
+.submit-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.submit-copy strong{font-size:14.5px;font-weight:700;line-height:1.5;letter-spacing:.01em;color:var(--ink)}
+.submit-copy span{font-size:12px;line-height:1.6;color:var(--muted)}
+.submit-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:216px;min-height:54px;padding:0 22px;border:0;border-radius:14px;background:var(--red);color:#FFF9F2;font-size:15px;font-weight:700;line-height:1;letter-spacing:.04em;cursor:pointer;box-shadow:0 10px 22px rgba(126,46,34,.22),inset 0 1px 0 rgba(255,255,255,.16);transition:background-color .16s ease,transform .12s ease,box-shadow .16s ease}
+.submit-btn svg{flex:0 0 auto;width:18px;height:18px}
+.submit-btn:hover:not(:disabled){background:#97382A}
+.submit-btn:active:not(:disabled){transform:scale(.985);box-shadow:0 6px 14px rgba(126,46,34,.2)}
+.submit-btn:disabled{background:#DAD1C3;color:#897F72;box-shadow:none;cursor:not-allowed}
+.submit-btn:focus-visible{outline:2px solid var(--red-deep);outline-offset:3px}
+
+/* 结果输出模块 */
+.result-section{margin-top:34px;scroll-margin-top:14px}
+.result-section.is-visible{animation:resultIn .34s ease-out both}
+@keyframes resultIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.result-toolbar{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;max-width:760px;margin:0 auto 14px}
+.result-toolbar h2{margin:0;font-family:var(--serif);font-size:clamp(21px,5.3vw,28px);font-weight:700;line-height:1.35;letter-spacing:.02em;color:var(--ink)}
+.result-tools{display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+.save-hint{font-size:11.5px;line-height:1.5;letter-spacing:.02em;color:var(--muted);text-align:right}
+.retake-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 13px;border:1px solid var(--line-strong);border-radius:999px;background:rgba(255,253,248,.78);color:var(--ink-soft);font-size:12.5px;font-weight:600;line-height:1;letter-spacing:.02em;cursor:pointer;transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .12s ease;-webkit-tap-highlight-color:transparent}
+.retake-btn:hover{border-color:var(--red-line);background:#FFFDF8;color:var(--red-deep)}
+.retake-btn:active{transform:scale(.97)}
+.retake-btn svg{width:14px;height:14px}
+.result-card{position:relative;overflow:hidden;max-width:760px;margin:0 auto;border:1px solid rgba(164,64,47,.2);border-radius:24px;background:var(--card);box-shadow:0 20px 54px rgba(72,48,22,.10)}
+.rc-head{position:relative;overflow:hidden;padding:22px 18px 18px;border-bottom:1px solid var(--line);background:linear-gradient(138deg,#FBF2E9 0%,#F9EEE3 48%,#F3E6D6 100%)}
+.rc-head::before{content:"";position:absolute;right:-64px;top:-86px;width:200px;height:200px;border-radius:50%;border:1px solid rgba(164,64,47,.10);box-shadow:0 0 0 24px rgba(164,64,47,.025),0 0 0 50px rgba(164,64,47,.018);pointer-events:none}
+.rc-topline{position:relative;z-index:1;display:flex;justify-content:space-between;gap:10px;font-size:10px;font-weight:600;line-height:1.5;letter-spacing:.13em;color:var(--gold)}
+.rc-title-row{position:relative;z-index:1;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-top:15px}
+.rc-eyebrow{margin:0 0 5px;font-size:11.5px;font-weight:600;line-height:1.5;letter-spacing:.1em;color:var(--red)}
+.rc-title-row h3{margin:0;font-family:var(--serif);font-size:clamp(23px,6vw,32px);font-weight:700;line-height:1.35;letter-spacing:.015em;color:var(--ink);text-wrap:balance}
+.rc-sub{display:flex;flex-wrap:wrap;align-items:center;margin:8px 0 0;font-size:12.5px;line-height:1.65;letter-spacing:.015em;color:var(--ink-soft)}
+.sub-piece{white-space:nowrap}
+.sub-piece + .sub-piece::before{content:"·";margin:0 7px;font-weight:700;color:var(--gold)}
+.rc-seal{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;width:50px;height:62px;margin-top:2px;border-radius:10px 10px 10px 3px;background:var(--red);color:#FFF7EC;font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.15;transform:rotate(3.5deg);box-shadow:inset 0 0 0 2px rgba(255,247,236,.34),0 8px 18px rgba(126,46,34,.2)}
+.rc-profile{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:18px}
+.profile-chip{display:flex;flex-direction:column;gap:1px;min-width:0;padding:8px 10px;border:1px solid rgba(72,54,35,.09);border-radius:11px;background:rgba(255,253,248,.64)}
+.profile-chip span{font-size:10px;line-height:1.4;letter-spacing:.08em;color:var(--muted)}
+.profile-chip strong{overflow:hidden;font-size:12px;font-weight:600;line-height:1.5;color:var(--ink);text-overflow:ellipsis;white-space:nowrap}
+.rc-body{padding:20px 14px 4px}
+.rc-block{margin-bottom:22px}
+.rc-section-title{display:flex;align-items:baseline;gap:8px;margin-bottom:11px}
+.rc-section-title .num{flex:0 0 auto;font-family:Georgia,var(--serif);font-size:12px;font-weight:700;line-height:1.5;letter-spacing:.04em;color:var(--gold)}
+.rc-section-title h4{flex:0 0 auto;margin:0;font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.4;letter-spacing:.02em;color:var(--ink)}
+.rc-section-title .line{flex:1;height:1px;margin-left:2px;background:linear-gradient(90deg,var(--line),rgba(72,54,35,0))}
+.gift-list{display:flex;flex-direction:column;gap:11px}
+.gift-card{position:relative;overflow:hidden;padding:15px 14px 14px;border:1px solid rgba(88,64,40,.12);border-radius:16px;background:#FFFCF7}
+.gift-card::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:0 3px 3px 0;background:var(--gold-soft)}
+.gift-card:first-child::before{background:var(--red)}
+.gift-head{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:3px 11px}
+.gift-index{grid-row:1 / span 2;display:inline-flex;align-items:center;justify-content:center;width:37px;height:37px;border-radius:11px;background:var(--red-soft);color:var(--red-deep);font-family:Georgia,var(--serif);font-size:15px;font-weight:700;line-height:1;letter-spacing:.02em}
+.gift-card:nth-child(2) .gift-index{background:#F4ECDC;color:#73592F}
+.gift-card:nth-child(3) .gift-index{background:var(--sage-soft);color:var(--sage)}
+.gift-heading{min-width:0}
+.gift-kicker{margin:0 0 2px;font-size:10.5px;font-weight:600;line-height:1.5;letter-spacing:.08em;color:var(--gold)}
+.gift-heading h5{margin:0;font-size:16px;font-weight:700;line-height:1.5;letter-spacing:.01em;color:var(--ink);overflow-wrap:anywhere}
+.gift-heading h5 small{font-size:12px;font-weight:500;letter-spacing:.01em;color:var(--ink-soft)}
+.gift-price{grid-column:2;justify-self:start;display:inline-flex;align-items:baseline;gap:7px;margin-top:5px;padding:4px 9px;border:1px solid rgba(173,135,80,.24);border-radius:9px;background:#FBF5EA}
+.gift-price span{font-size:10px;line-height:1.5;letter-spacing:.06em;color:var(--muted);white-space:nowrap}
+.gift-price strong{font-family:Georgia,var(--serif),var(--sans);font-size:13.5px;font-weight:700;line-height:1.5;color:var(--red-deep);white-space:nowrap}
+.gift-meta{margin:12px 0 0;padding:11px 0 0;border-top:1px dashed rgba(88,64,40,.15)}
+.meta-row{display:grid;grid-template-columns:60px minmax(0,1fr);gap:8px;align-items:start}
+.meta-row + .meta-row{margin-top:7px}
+.meta-row dt{font-size:11.5px;font-weight:600;line-height:2.05;letter-spacing:.03em;color:var(--red-deep);white-space:nowrap}
+.meta-row dd{margin:0;font-size:13.5px;line-height:1.8;letter-spacing:.01em;color:var(--ink-soft);overflow-wrap:anywhere}
+.meta-row dd.reason{color:var(--ink)}
+.pros{display:inline-flex;flex-wrap:wrap;align-items:center;row-gap:2px;color:var(--ink)}
+.pros span{white-space:nowrap}
+.pros span + span::before{content:"·";margin:0 6px;font-weight:700;color:var(--gold)}
+.avoid-box{padding:15px 13px 14px;border:1px solid #EAD7CE;border-radius:16px;background:#FAF2ED}
+.avoid-list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.avoid-list li{display:flex;align-items:flex-start;gap:8px}
+.avoid-mark{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;margin-top:4px;border-radius:50%;background:#EFD9D0;color:var(--red-deep);font-size:11px;font-weight:700;line-height:1}
+.avoid-list p{margin:0;font-size:13.5px;line-height:1.8;letter-spacing:.01em;color:var(--ink-soft);overflow-wrap:anywhere}
+.tip-box{display:flex;flex-direction:column;gap:8px}
+.tip-item{display:flex;align-items:flex-start;gap:9px;padding:11px 12px;border:1px solid var(--sage-line);border-radius:13px;background:var(--sage-soft)}
+.tip-tag{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:22px;margin-top:1px;padding:0 8px;border:1px solid var(--sage-line);border-radius:999px;background:rgba(255,255,255,.72);color:var(--sage);font-size:10.5px;font-weight:700;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.tip-item p{margin:0;font-size:13px;line-height:1.8;letter-spacing:.01em;color:#3F4C46;overflow-wrap:anywhere}
+.rc-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-top:2px;padding:14px 18px 16px;border-top:1px dashed var(--line);background:#FBF6EE}
+.rc-foot div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.rc-foot strong{font-family:var(--serif);font-size:12.5px;font-weight:700;line-height:1.5;letter-spacing:.03em;color:var(--ink)}
+.rc-foot div span{font-size:10px;line-height:1.5;letter-spacing:.03em;color:var(--muted)}
+.rc-foot-note{flex:0 0 auto;font-size:10.5px;font-weight:600;line-height:1.5;letter-spacing:.05em;color:var(--red-deep);white-space:nowrap}
+.result-bottom{max-width:760px;margin:15px auto 0;text-align:center}
+.result-bottom .retake-btn{min-height:42px;padding:0 20px;border-color:var(--red-line);background:transparent;color:var(--red-deep)}
+.result-bottom .retake-btn:hover{background:rgba(255,253,248,.85)}
+.result-bottom p{margin:9px 0 0;font-size:11px;line-height:1.6;letter-spacing:.03em;color:var(--muted)}
+
+/* 使用说明与页脚 */
+.usage{margin-top:46px}
+.usage-card{padding:20px 17px 8px;border:1px solid var(--line);border-radius:20px;background:rgba(255,253,248,.74);box-shadow:var(--shadow-soft)}
+.usage-head{margin-bottom:7px}
+.usage-head h2{margin:0;font-family:var(--serif);font-size:clamp(21px,5.3vw,28px);font-weight:700;line-height:1.35;letter-spacing:.02em;color:var(--ink)}
+.usage-list{margin:0;padding:0;list-style:none}
+.usage-list li{display:flex;align-items:flex-start;gap:11px;padding:12px 0;border-top:1px solid rgba(72,54,35,.09)}
+.u-no{flex:0 0 auto;font-family:Georgia,var(--serif);font-size:12px;font-weight:700;line-height:2;letter-spacing:.04em;color:var(--gold)}
+.usage-list p{margin:0;font-size:13.5px;line-height:1.85;letter-spacing:.015em;color:var(--ink-soft)}
+.site-footer{margin-top:25px;text-align:center}
+.footer-mark{display:inline-flex;align-items:center;gap:10px;margin:0;font-family:var(--serif);font-size:12.5px;font-weight:600;line-height:1.6;letter-spacing:.1em;color:var(--ink-soft)}
+.footer-mark::before,.footer-mark::after{content:"";width:22px;height:1px;background:var(--line-strong)}
+.copyright{margin:8px 0 0;font-size:11px;line-height:1.8;letter-spacing:.02em;color:var(--muted)}
+
+/* 响应式：桌面 */
+@media (min-width:760px){
+  .hero{padding:54px 36px 46px}
+  .hero-top{margin-bottom:28px}
+  .seal{width:48px;height:58px;font-size:18px}
+  .hero-watermark{right:26px;bottom:-88px;font-size:260px}
+  .hero-sub{margin-top:20px}
+  .intro{margin-top:26px}
+  .intro-card{gap:16px;padding:22px 26px 22px 28px}
+  .intro-card p{font-size:15.5px}
+  .quiz-section{margin-top:38px}
+  .question{padding:20px 22px 19px}
+  .q-title{font-size:17px}
+  .q-four .options{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .q-three .options{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .opt label{min-height:54px;padding:10px 12px}
+  .submit-row{padding:18px 20px 18px 24px}
+  .result-section{margin-top:40px}
+  .rc-head{padding:27px 28px 22px}
+  .rc-title-row{margin-top:18px}
+  .rc-profile{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px}
+  .profile-chip{padding:9px 12px}
+  .profile-chip strong{font-size:12.5px}
+  .rc-body{padding:25px 24px 6px}
+  .rc-block{margin-bottom:25px}
+  .gift-card{padding:17px 18px 16px}
+  .gift-head{grid-template-columns:auto minmax(0,1fr) auto;gap:4px 13px}
+  .gift-index{grid-row:auto;width:40px;height:40px;font-size:16px}
+  .gift-price{grid-column:auto;justify-self:end;align-self:start;margin-top:1px;padding:5px 10px}
+  .gift-heading h5{font-size:17px}
+  .gift-meta{margin-top:13px;padding-top:12px}
+  .meta-row{grid-template-columns:68px minmax(0,1fr);gap:10px}
+  .meta-row + .meta-row{margin-top:8px}
+  .meta-row dt{font-size:12px}
+  .meta-row dd{font-size:14px}
+  .avoid-box{padding:17px 18px 16px}
+  .tip-box{gap:9px}
+  .tip-item{padding:12px 14px}
+  .tip-item p{font-size:13.5px}
+  .rc-foot{padding:15px 24px 17px}
+  .usage{margin-top:52px}
+  .usage-card{padding:22px 24px 10px}
+}
+@media (max-width:759px){
+  .q-three .opt:last-child:nth-child(odd){grid-column:1 / -1}
+}
+@media (max-width:659px){
+  .submit-row{flex-direction:column;align-items:stretch;gap:11px;padding:15px}
+  .submit-btn{width:100%;min-width:0}
+  .progress-box{width:100%}
+  .quiz-head{align-items:flex-start;gap:12px}
+}
+@media (max-width:420px){
+  .page{padding-left:16px;padding-right:16px}
+  .hero{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
+  .hero-watermark{right:-4px;bottom:-42px;font-size:164px}
+  .question{padding:14px 11px 13px;border-radius:16px}
+  .options{gap:8px}
+  .opt label{gap:8px;min-height:49px;padding:8px 9px}
+  .opt-copy strong{font-size:13.5px}
+  .q-note{margin-left:0;flex-basis:100%;padding-left:37px}
+  .rc-head{padding:19px 14px 15px;border-radius:0}
+  .rc-title-row{gap:9px}
+  .rc-seal{width:44px;height:55px;font-size:16px}
+  .rc-body{padding:18px 11px 4px}
+  .gift-card{padding:14px 11px 13px}
+  .gift-index{width:34px;height:34px;border-radius:10px;font-size:14px}
+  .gift-heading h5{font-size:15.5px}
+  .gift-heading h5 small{font-size:11.5px}
+  .gift-price{padding:3px 8px}
+  .gift-price strong{font-size:13px}
+  .meta-row{grid-template-columns:56px minmax(0,1fr);gap:7px}
+  .meta-row dt{font-size:11px}
+  .meta-row dd{font-size:13px;line-height:1.78}
+  .avoid-box{padding:13px 11px 12px}
+  .avoid-list p{font-size:13px}
+  .tip-item{gap:8px;padding:10px 10px}
+  .tip-item p{font-size:12.5px}
+  .rc-foot{padding:13px 14px 15px}
+  .result-toolbar{gap:8px}
+  .save-hint{max-width:92px;font-size:10.5px}
+  .usage-card{padding:17px 14px 7px}
+  .footer-mark{letter-spacing:.06em}
+}
+@media (max-width:340px){
+  .opt label{gap:5px;padding:8px 6px}
+  .opt-dot{width:15px;height:15px}
+  .opt-copy strong{font-size:12.5px;letter-spacing:0}
+  .opt-copy small{font-size:11px}
+  .rc-title-row h3{font-size:20px;letter-spacing:0}
+  .rc-seal{width:40px;height:51px;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .result-section.is-visible{animation:none}
+}
+
+
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <span class="hero-watermark" aria-hidden="true">礼</span>
+    <div class="hero-inner">
+      <div class="hero-top">
+        <span class="eyebrow"><i></i>新春走亲戚 · 送礼不踩雷</span>
+        <span class="seal" aria-hidden="true"><span>年</span><span>礼</span></span>
+      </div>
+      <h1>
+        <span class="h1-top">春节走亲戚礼物测评<span class="bar">｜</span></span>
+        <span class="h1-main">一键选出<em>合适伴手礼</em></span>
+      </h1>
+      <p class="hero-sub">过年串门不踩雷，按预算 + 亲戚类型精准推荐礼物</p>
+      <div class="hero-meta" aria-label="测评内容">
+        <span>6 道单选题</span><i></i><span>3 款适配礼物</span><i></i><span>避雷 + 话术 + 包装</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" aria-label="工具介绍">
+      <div class="intro-card">
+        <span class="intro-mark" aria-hidden="true">“</span>
+        <p>不知道过年给<strong>长辈、亲戚、小孩、领导</strong>带什么？完成测评，<strong>自动匹配礼物清单</strong>，附带<strong>避雷提醒</strong>。</p>
+      </div>
+    </section>
+
+    <section class="quiz-section" id="quizSection" aria-labelledby="quizTitle">
+      <div class="section-head quiz-head">
+        <div class="quiz-head-copy">
+          <span class="kicker">GIFT MATCH TEST</span>
+          <h2 id="quizTitle">花 1 分钟，选对你的过年礼</h2>
+        </div>
+        <div class="progress-box">
+          <div class="progress-text"><span>已完成</span><strong id="progressCount" aria-live="polite">0 / 6</strong></div>
+          <div class="progress-track" id="progressTrack" role="progressbar" aria-label="答题进度" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><i id="progressBar"></i></div>
+        </div>
+      </div>
+
+      <form id="quizForm" novalidate>
+        <fieldset class="question q-four" data-key="target">
+          <legend>
+            <span class="q-no">01</span>
+            <span class="q-title">送礼对象</span>
+            <span class="q-note">这盒礼，主要送给谁？</span>
+          </legend>
+          <div class="options">
+            <div class="opt">
+              <input type="radio" id="target-elder" name="target" value="elder">
+              <label for="target-elder"><span class="opt-dot" aria-hidden="true"></span><span class="opt-copy"><strong>长辈</strong><small>父母 / 爷爷奶奶</small></span></label>
+            </div>
+            <div class="opt">
+              <input type="radio" id="target-peer" name="target" value="peer">
+              <label for="target-peer"><span class="opt-dot" aria-hidden="true"></span><span class="opt-copy"><strong>同辈亲戚</strong></span></label>
+            </div>
+            <div class="opt">
+              <input type="radio" id="target-kid" name="target" value="kid">
+              <label for="target-kid"><span class="opt-dot" aria-hidden="true"></span><span class="opt-copy"><strong>小朋友</strong></span></label>
+            </div>
+            <div class="opt">
+              <input type="radio" id="target-leader" name="target" value="leader">
+              <label for="target-leader"><span class="opt-dot" aria-hidden="true"></span><span class="opt-copy"><strong>领导/客户</strong></span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="question q-four" data-key="budget">
+          <legend>
+            <span class="q-no">02</span>
+            <span class="q-title">预算区间</span>
+            <span class="q-note">单份礼物的预算</span>
+          </legend>
+          <div class="options">
+            <div class="opt">
+              <input type="radio" id="budget-b1" name="budget" value="b1">
+              <label for="budget-b1"><span class="opt-dot" aria-hidden="true"></span><span class="opt-copy"><strong>50以内</strong></span></label>
+            </div>
+            <div class="opt">
+              <input type="radio" id="budget-b2" name="budget" value="b2">
+              <label for="budget-b2"><span class="opt-dot" aria-hidden="true"></span><span class="opt-copy"><strong>50–150</strong></span></label>
+            </div>
+            <div class="opt">
+              <input type="radio" id="budget-b3" name="budget" value="b3">
+              <label for="budget-b3"><span class="opt-dot" aria-hidden="true"></span><span class="opt-copy"><strong>150–300</strong></span></label>
+            </div>
+            <div class="opt">
+              <input type="radio" id="budget-b4" name="budget" value="b4">
+              <label for="budget-b4"><span class="opt-dot" aria-hidden="true"></span><span class="opt-copy"><strong>300以上</strong></span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="question q-four" data-key="pref">
+          <legend>
+            <span class="q-no">03</span>
+            <span class="q-title">对方偏好</span>
+            <span class="q-note">平时更偏向哪一类？</span>
+          </legend>
+          <div class="options">
+            <div class="opt">
+              <input type="radio" id="pref-health" name="pref" value="health">
+              <label for="pref-health"><span class="opt-dot" aria-hidden="true"></span><span class="opt-copy"><strong>养生滋补</strong></span></label>
+            </div>
+            <div class="opt">
+              <input type="radio" id="pref-snack" name="pref" value="snack">
+              <label for="pref-snack"><span class="opt-dot" aria-hidden="true"></span><span class="opt-copy"><strong>爱吃零食特产</strong></span></label>
+            </div>
+            <div class="opt">
+              <input type="radio" id="pref-home" name="pref" value="home">
+              <label for="pref-home"><span class="opt-dot" aria-hidden="true"></span><span class="opt-copy"><strong>实用家居</strong></span></label>
+            </div>
+            <div class="opt">
+              <input type="radio" id="pref-giftbox" name="pref" value="giftbox">
+              <label for="pref-giftbox"><span class="opt-dot" aria-hidden="true"></span><span class="opt-copy"><strong>颜值礼盒</strong></span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="question q-four" data-key="avoid">
+          <legend>
+            <span class="q-no">04</span>
+            <span class="q-title">避坑需求</span>
+            <span class="q-note">最想避开什么？</span>
+          </legend>
+          <div class="options">
+            <div class="opt">
+              <input type="radio" id="avoid-sweet" name="avoid" value="sweet">
+              <label for="avoid-sweet"><span class="opt-dot" aria-hidden="true"></span><span class="opt-copy"><strong>不想要甜食</strong></span></label>
+            </div>
+            <div class="opt">
+              <input type="radio" id="avoid-supplement" name="avoid" value="supplement">
+              <label for="avoid-supplement"><span class="opt-dot" aria-hidden="true"></span><span class="opt-copy"><strong>不想要保健品</strong></span></label>
+            </div>
+            <div class="opt">
+              <input type="radio" id="avoid-bulky" name="avoid" value="bulky">
+              <label for="avoid-bulky"><span class="opt-dot" aria-hidden="true"></span><span class="opt-copy"><strong>不想要大件重物</strong></span></label>
+            </div>
+            <div class="opt">
+              <input type="radio" id="avoid-none" name="avoid" value="none">
+              <label for="avoid-none"><span class="opt-dot" aria-hidden="true"></span><span class="opt-copy"><strong>无禁忌</strong></span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="question q-three" data-key="scene">
+          <legend>
+            <span class="q-no">05</span>
+            <span class="q-title">送礼场景</span>
+            <span class="q-note">礼什么时候送出去？</span>
+          </legend>
+          <div class="options">
+            <div class="opt">
+              <input type="radio" id="scene-casual" name="scene" value="casual">
+              <label for="scene-casual"><span class="opt-dot" aria-hidden="true"></span><span class="opt-copy"><strong>上门家常串门</strong></span></label>
+            </div>
+            <div class="opt">
+              <input type="radio" id="scene-formal" name="scene" value="formal">
+              <label for="scene-formal"><span class="opt-dot" aria-hidden="true"></span><span class="opt-copy"><strong>正式拜年</strong></span></label>
+            </div>
+            <div class="opt">
+              <input type="radio" id="scene-dinner" name="scene" value="dinner">
+              <label for="scene-dinner"><span class="opt-dot" aria-hidden="true"></span><span class="opt-copy"><strong>吃年夜饭送礼</strong></span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="question q-three q-extra" data-key="extra">
+          <legend>
+            <span class="q-no">06</span>
+            <span class="q-title">额外需求</span>
+            <span class="q-note">同样预算，更看重哪一点？</span>
+          </legend>
+          <div class="options">
+            <div class="opt">
+              <input type="radio" id="extra-value" name="extra" value="value">
+              <label for="extra-value"><span class="opt-dot" aria-hidden="true"></span><span class="opt-copy"><strong>优先性价比</strong></span></label>
+            </div>
+            <div class="opt">
+              <input type="radio" id="extra-face" name="extra" value="face">
+              <label for="extra-face"><span class="opt-dot" aria-hidden="true"></span><span class="opt-copy"><strong>优先体面好看</strong></span></label>
+            </div>
+            <div class="opt">
+              <input type="radio" id="extra-light" name="extra" value="light">
+              <label for="extra-light"><span class="opt-dot" aria-hidden="true"></span><span class="opt-copy"><strong>优先轻便好携带</strong></span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="submit-row">
+          <div class="submit-copy">
+            <strong id="submitTitle">还差 6 题</strong>
+            <span id="submitHint">选完 6 题后，点击按钮生成专属清单</span>
+          </div>
+          <button type="submit" class="submit-btn" id="submitBtn" disabled>
+            <span id="submitBtnText">生成我的送礼清单</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="result-section" id="resultSection" aria-labelledby="resultHeading" aria-live="polite" hidden>
+      <div class="result-toolbar">
+        <div>
+          <span class="kicker">YOUR GIFT LIST</span>
+          <h2 id="resultHeading">你的专属送礼清单</h2>
+        </div>
+        <div class="result-tools">
+          <span class="save-hint">长按截图保存</span>
+          <button type="button" class="retake-btn reset-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+            重新测评
+          </button>
+        </div>
+      </div>
+
+      <article class="result-card" id="resultCard" aria-label="专属送礼清单结果卡片">
+        <header class="rc-head">
+          <div class="rc-topline"><span>春节走亲戚 · 礼物测评</span><span>新春年礼特辑</span></div>
+          <div class="rc-title-row">
+            <div>
+              <p class="rc-eyebrow">为你定制的年礼方案</p>
+              <h3 id="resultTitle"></h3>
+              <p class="rc-sub" id="resultSub"></p>
+            </div>
+            <span class="rc-seal" aria-hidden="true"><span>年</span><span>礼</span></span>
+          </div>
+          <div class="rc-profile" id="resultProfile"></div>
+        </header>
+        <div class="rc-body">
+          <section class="rc-block" aria-labelledby="giftsHeading">
+            <div class="rc-section-title"><span class="num">01</span><h4 id="giftsHeading">推荐 3 款适配礼物</h4><span class="line" aria-hidden="true"></span></div>
+            <div class="gift-list" id="giftList"></div>
+          </section>
+          <section class="rc-block" aria-labelledby="avoidHeading">
+            <div class="rc-section-title"><span class="num">02</span><h4 id="avoidHeading">送礼避雷清单</h4><span class="line" aria-hidden="true"></span></div>
+            <div class="avoid-box"><ul class="avoid-list" id="avoidList"></ul></div>
+          </section>
+          <section class="rc-block" aria-labelledby="tipsHeading">
+            <div class="rc-section-title"><span class="num">03</span><h4 id="tipsHeading">加分小技巧</h4><span class="line" aria-hidden="true"></span></div>
+            <div class="tip-box" id="tipList"></div>
+          </section>
+        </div>
+        <footer class="rc-foot">
+          <div><strong>春节走亲戚礼物测评</strong><span>个人测评结果 · 仅供参考</span></div>
+          <span class="rc-foot-note">截图保存 · 买年货照着挑</span>
+        </footer>
+      </article>
+
+      <div class="result-bottom">
+        <button type="button" class="retake-btn reset-btn">重新测评，换个答案</button>
+        <p>本结果根据你的 6 项选择实时生成，未上传或保存任何信息</p>
+      </div>
+    </section>
+
+    <section class="usage" aria-labelledby="usageTitle">
+      <div class="usage-card">
+        <div class="usage-head">
+          <span class="kicker">BEFORE YOU USE</span>
+          <h2 id="usageTitle">使用说明</h2>
+        </div>
+        <ol class="usage-list">
+          <li><span class="u-no">01</span><p>本工具为付费测评，一次购买，可反复自测</p></li>
+          <li><span class="u-no">02</span><p>结果仅为参考，可根据本地情况灵活调整</p></li>
+          <li><span class="u-no">03</span><p>禁止转发链接、二次售卖</p></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-mark">测评工具｜春节送礼参考</p>
+    <p class="copyright">本内容为付费测评工具，仅供购买者个人使用，禁止二次分发、倒卖。</p>
+  </footer>
+</div>
+
+<script>
+/* ===== 维度与文案 ===== */
+const DIM = {
+  target: {
+    elder:  { label: '长辈（父母/爷爷奶奶）', short: '长辈', resultLabel: '送长辈' },
+    peer:   { label: '同辈亲戚', short: '同辈亲戚', resultLabel: '送同辈亲戚' },
+    kid:    { label: '小朋友', short: '小朋友', resultLabel: '送小朋友' },
+    leader: { label: '领导/客户', short: '领导/客户', resultLabel: '送领导/客户' }
+  },
+  budget: {
+    b1: { label: '50以内', short: '50元以内', min: 0, max: 50 },
+    b2: { label: '50–150', short: '50–150元', min: 50, max: 150 },
+    b3: { label: '150–300', short: '150–300元', min: 150, max: 300 },
+    b4: { label: '300以上', short: '300元以上', min: 300, max: 600 }
+  },
+  pref: {
+    health: '养生滋补',
+    snack: '爱吃零食特产',
+    home: '实用家居',
+    giftbox: '颜值礼盒'
+  },
+  avoid: {
+    sweet: '不想要甜食',
+    supplement: '不想要保健品',
+    bulky: '不想要大件重物',
+    none: '无禁忌'
+  },
+  scene: {
+    casual: '上门家常串门',
+    formal: '正式拜年',
+    dinner: '吃年夜饭送礼'
+  },
+  extra: {
+    value: '优先性价比',
+    face: '优先体面好看',
+    light: '优先轻便好携带'
+  }
+};
+
+const AVOID_BASE = {
+  elder: [
+    '别送包装花哨却说不清成分的“保健神品”，长辈更看重实在和安全感。',
+    '别送操作复杂、要连手机的小家电，学不会反而添堵，简单好用才是加分。',
+    '别送尺码拿不准的鞋服，不合身就只能闲置，换成均码围巾或日常消耗品更稳。'
+  ],
+  peer: [
+    '别送明显超出人情往来的贵重礼，对方会有回礼压力，往来反而变尴尬。',
+    '别送空有外壳、内容物很少的“网红礼盒”，拆开那一刻最败好感。',
+    '别送临期、散装无标签的食品，尤其是带给孩子吃的，先看日期和配料表。'
+  ],
+  kid: [
+    '别送三无玩具、零件过小或有尖锐边角的礼物，安全永远排在好玩前面。',
+    '别送重复率高的毛绒玩偶和超大玩具，占地方还容易积灰，家长心里会扣分。',
+    '别送尺码难拿捏的衣物鞋子，孩子长得快，不合身就浪费，均码或文具更稳。'
+  ],
+  leader: [
+    '别送现金、购物卡等敏感形式，也别送过于私密的物品，分寸比价格重要。',
+    '别送来路不明的“特供”“内部价”产品，没有正规标识的礼物，体面不等于安心。',
+    '别送过于张扬或寓意不吉的摆件，颜色选低饱和，包装别比礼物还抢戏。'
+  ]
+};
+
+const AVOID_SPECIAL = {
+  sweet: '既然对方不想要甜食，糕点、巧克力、糖果、蜜饯和蜂蜜这类礼盒都别选，买前先看配料表有没有“糖浆、蜜汁”。',
+  supplement: '既然不想要保健品，阿胶糕、参茸、燕窝这类滋补保健品就别送，换成茶叶、坚果、足浴包等日常能用的更稳。',
+  bulky: '既然不想要大件重物，整箱水果、大件家电、厚重摆件和四件套都别选，优先小盒轻便、单手提得动的礼盒。'
+};
+
+const SCENE_SPECIAL = {
+  casual: '上门家常串门别送太隆重的大礼，容易让亲戚有压力，一份轻巧礼盒加一句拜年话刚刚好。',
+  formal: '正式拜年别送散装、无包装的东西，哪怕东西再好，也要配齐礼袋和小贺卡，礼数要到位。',
+  dinner: '去年夜饭送礼别选需要主人当场处理的大件食材，除非提前问过，否则容易给厨房添乱。'
+};
+
+const TALK = {
+  elder:  { tag: '话术', text: '“知道您平时舍不得买，今年我给您带了一点，您先尝尝或用用，合适我明年再买。” 把“贵”换成“惦记”，长辈更容易收下。' },
+  peer:   { tag: '话术', text: '“不是啥贵重东西，就是觉得你家肯定用得上，拿着别客气。” 语气越轻松，对方收得越没压力，也别当面反复说价格。' },
+  kid:    { tag: '话术', text: '“这是给你的新年小礼物，先问问爸爸妈妈能不能现在拆哦。” 既给足孩子仪式感，也尊重家长的管教节奏。' },
+  leader: { tag: '话术', text: '“一点应季的小东西，给您添个年味，不值什么钱，您别嫌弃。” 语气放轻、不给对方压力；放下礼盒就聊正事，别反复强调价格。' }
+};
+
+const PACK = {
+  casual: { tag: '包装', text: '不用层层套盒，选自带提手的纸袋或素色礼盒，附一张手写小卡；进门双手递上，比堆体积更显心意。' },
+  formal: { tag: '包装', text: '主礼盒配同色系手提袋，外加一张对折贺卡；缎带、烫金选一样就够，颜色控制在红、米金、墨绿三色内最显贵。' },
+  dinner: { tag: '包装', text: '吃年夜饭时，礼盒先放在玄关或沙发边，别直接拎进厨房；水果或年宵花这类“共享型”礼物可以当场拆开，气氛更好。' }
+};
+
+const EXTRA_TIP = {
+  value: { tag: '性价比', text: '用“主礼 + 小伴手礼”组合：主礼撑住场面，再加一小袋坚果或地方特产，总价不超预算，丰盛感却翻倍。' },
+  face:  { tag: '体面感', text: '同样预算，宁选一件质感好的主礼，不堆一堆凑数小物；到手先检查盒子是否挺括、边角有没有压痕，细节最显贵。' },
+  light: { tag: '轻便度', text: '选带提绳、单手提得动的礼盒，避开需要双手抱的大箱子；路上备一个折叠购物袋，下车整理一下再进门。' }
+};
+
+/* ===== 礼物库：50元以内 ===== */
+const CATALOG_T1 = [
+  {
+    id: 'foot-soak', name: '艾草足浴包礼盒', family: 'foot-care', tag: '健康滋养', tier: 'b1', price: [26, 49],
+    prefs: ['health', 'home'], t: { elder: 5, peer: 4, leader: 2 }, light: 3, face: 2, value: 5,
+    scenes: { casual: 5, formal: 2, dinner: 2 },
+    reason: '泡脚包是秋冬高频消耗品，礼盒装看着用心，又不挑口味和体质。',
+    pros: ['实用不闲置', '使用门槛低', '体积轻巧'],
+    tip: '选独立小包、成分标注清楚的款式；外层再加一只红色纸袋，立刻有年味。'
+  },
+  {
+    id: 'nuts-mini', name: '原味坚果小礼袋', family: 'nuts', tag: '零食特产', tier: 'b1', price: [39, 49],
+    prefs: ['snack', 'health'], t: { elder: 4, peer: 5, leader: 3, kid: 5 }, light: 3, face: 2, value: 5,
+    scenes: { casual: 5, formal: 2, dinner: 4 },
+    reason: '原味坚果老少都能吃，独立小包方便分享，比糖果更不容易出错。',
+    pros: ['老少皆宜', '分享方便', '不占地方'],
+    tip: '认准原味或少盐配方和近期生产日期，避开糖衣、蜂蜜裹衣款；留意净含量，别买包装大、分量少的。'
+  },
+  {
+    id: 'herbal-tea-mini', name: '花草茶小礼盒', family: 'tea', tag: '颜值礼盒', tier: 'b1', price: [39, 49],
+    prefs: ['health', 'giftbox'], t: { elder: 4, peer: 5, leader: 4 }, light: 3, face: 3, value: 4,
+    scenes: { casual: 4, formal: 4, dinner: 2 },
+    reason: '一杯热茶就能用上，小盒精致不占地方，送人轻松没有负担。',
+    pros: ['包装精致', '日常能喝', '轻便好带'],
+    tip: '选独立三角包或小罐装，优先玫瑰花、菊花、桂圆红枣等大众口味；别选功效宣称太强的产品。'
+  },
+  {
+    id: 'spring-couplet', name: '新春福字春联礼盒', family: 'festival', tag: '颜值礼盒', tier: 'b1', price: [19, 39],
+    prefs: ['giftbox', 'home'], t: { elder: 4, peer: 4, leader: 4 }, light: 3, face: 3, value: 5,
+    scenes: { casual: 5, formal: 4, dinner: 4 },
+    reason: '年味直给又不落俗套，贴上门就是一份看得见的祝福，串门时特别应景。',
+    pros: ['节庆氛围强', '家家都用得上', '价格轻盈'],
+    tip: '挑哑光红纸、烫金或手写风字体，避开荧光大红；确认内含福字、对联、红包的件数再下单。'
+  },
+  {
+    id: 'hand-cream-mini', name: '护手霜小礼盒', family: 'hand-care', tag: '颜值礼盒', tier: 'b1', price: [29, 49],
+    prefs: ['giftbox', 'home'], t: { elder: 3, peer: 5, leader: 4 }, light: 3, face: 3, value: 4,
+    scenes: { casual: 3, formal: 4, dinner: 2 },
+    reason: '秋冬手部容易干，小支礼盒精致又实用，比摆件更容易被用起来。',
+    pros: ['体积小巧', '日常刚需', '颜值在线'],
+    tip: '选无香或淡香、主打保湿的款；对香味敏感的人优先成分简单的无香型，避开味道过浓的产品。'
+  },
+  {
+    id: 'pastry-mini', name: '地方糕点小礼盒', family: 'pastry', tag: '零食特产', tier: 'b1', price: [25, 45],
+    prefs: ['snack', 'giftbox'], t: { elder: 5, peer: 4, leader: 3, kid: 4 }, bad: ['sweet'], light: 3, face: 3, value: 4,
+    scenes: { casual: 5, formal: 3, dinner: 2 },
+    reason: '地方糕点有年味也有话题，包装小巧，作为串门伴手礼不显刻意。',
+    pros: ['有地方特色', '开盒就能分享', '价格友好'],
+    tip: '选配料表干净、保质期较短的老式糕点，避开过度甜腻的网红款；对方忌甜时不要选。'
+  },
+  {
+    id: 'jerky-mini', name: '手撕牛肉干小礼袋', family: 'jerky', tag: '零食特产', tier: 'b1', price: [35, 49],
+    prefs: ['snack'], t: { elder: 4, peer: 5, leader: 3, kid: 5 }, light: 3, face: 2, value: 4,
+    scenes: { casual: 4, formal: 2, dinner: 3 },
+    reason: '咸香耐嚼、不挑场合，独立小包摆茶几上就能分享，是零食里的稳妥牌。',
+    pros: ['咸口不腻', '独立包装', '老少都能吃'],
+    tip: '选原味或五香、配料表前几位是肉的款式；给孩子吃选低盐款，并留意辣度标注。'
+  },
+  {
+    id: 'seaweed-mini', name: '原味海苔小礼盒', family: 'seaweed', tag: '零食特产', tier: 'b1', price: [25, 45],
+    prefs: ['snack'], t: { kid: 5, peer: 3 }, light: 3, face: 2, value: 4,
+    scenes: { casual: 4, formal: 1, dinner: 2 },
+    reason: '海苔咸香酥脆，小朋友接受度高，小包分装也不容易受潮。',
+    pros: ['孩子爱吃', '低糖咸口', '轻巧好带'],
+    tip: '看配料表选紫菜、植物油、盐为主的原味款，避开夹心、蜜汁和海苔脆片类高糖零食。'
+  },
+  {
+    id: 'socks-box', name: '保暖家居袜礼盒', family: 'socks', tag: '实用家居', tier: 'b1', price: [29, 49],
+    prefs: ['home', 'giftbox'], t: { elder: 5, peer: 4 }, light: 3, face: 2, value: 5,
+    scenes: { casual: 5, formal: 2, dinner: 2 },
+    reason: '冬天在家就能穿，礼盒装比散装体面，价格轻巧却很有生活温度。',
+    pros: ['冬天立刻能用', '均码不挑人', '轻便好带'],
+    tip: '选含棉量高、袜口不勒脚的款式；颜色选米白、燕麦、酒红等低饱和色，避开容易起球的化纤。'
+  },
+  {
+    id: 'thermos-mini', name: '便携保温杯', family: 'thermos', tag: '实用家居', tier: 'b1', price: [39, 49],
+    prefs: ['home', 'health'], t: { elder: 5, peer: 5, leader: 3, kid: 4 }, light: 3, face: 3, value: 4,
+    scenes: { casual: 4, formal: 4, dinner: 2 },
+    reason: '多喝热水是全年刚需，一只质感好的保温杯，天天用得上还很有陪伴感。',
+    pros: ['使用频率高', '不挑口味', '四季通用'],
+    tip: '看内胆材质标注和密封性，选500ml左右；避开太花哨的图案，选米白、墨绿、黑银等耐看配色。'
+  },
+  {
+    id: 'roasted-seeds', name: '原味炒货小礼袋', family: 'roasted', tag: '零食特产', tier: 'b1', price: [25, 45],
+    prefs: ['snack'], t: { elder: 5, peer: 5, leader: 3, kid: 4 }, light: 3, face: 2, value: 5,
+    scenes: { casual: 5, formal: 2, dinner: 4 },
+    reason: '瓜子花生是过年茶几上的气氛组，原味炒货不甜不腻，坐下来就能一起嗑。',
+    pros: ['年味十足', '适合唠嗑', '价格实惠'],
+    tip: '选原味、无霉变、颗粒饱满的混合装，留意生产日期；别买重盐重糖或散装无标签的炒货。'
+  },
+  {
+    id: 'kid-lamp-mini', name: '儿童护眼小台灯', family: 'kid-lamp', tag: '实用家居', tier: 'b1', price: [39, 49],
+    prefs: ['health', 'home', 'giftbox'], t: { kid: 5 }, light: 3, face: 3, value: 4,
+    scenes: { casual: 3, formal: 3, dinner: 2 },
+    reason: '写作业、看绘本都用得上，护眼是家长最在意的点，小预算也能送得周到。',
+    pros: ['家长认可', '不占书桌', '使用周期长'],
+    tip: '认准国家CCC认证，选无可视频闪、光线柔和的款式；送前确认是充电还是插电，避开三无产品。'
+  },
+  {
+    id: 'kid-oral-mini', name: '儿童口腔护理小礼盒', family: 'kid-oral', tag: '实用家居', tier: 'b1', price: [29, 49],
+    prefs: ['health', 'home', 'giftbox'], t: { kid: 5 }, light: 3, face: 3, value: 4,
+    scenes: { casual: 3, formal: 3, dinner: 2 },
+    reason: '牙膏、软毛牙刷和漱口杯的组合，每天早晚都能用，比零食更让家长放心。',
+    pros: ['每天都能用', '家长省心', '包装有仪式感'],
+    tip: '选分龄含氟牙膏和软毛小头牙刷，认准正规品牌与生产日期；给低龄孩子送前先问家长。'
+  },
+  {
+    id: 'kid-puzzle-mini', name: '益智拼图小礼盒', family: 'kid-toy', tag: '颜值礼盒', tier: 'b1', price: [29, 49],
+    prefs: ['giftbox'], t: { kid: 5 }, light: 3, face: 3, value: 4,
+    scenes: { casual: 4, formal: 3, dinner: 3 },
+    reason: '动手又动脑，拼完有成就感，比纯吃吃喝喝的礼物更耐玩。',
+    pros: ['耐玩不腻', '亲子可互动', '价格友好'],
+    tip: '按年龄选大颗粒或进阶款，认准3C认证和环保油墨；不确定年龄就选动物或场景类拼图，接受度更广。'
+  },
+  {
+    id: 'kid-art-mini', name: '文具涂鸦小礼盒', family: 'kid-art', tag: '颜值礼盒', tier: 'b1', price: [29, 49],
+    prefs: ['giftbox', 'home'], t: { kid: 5 }, light: 3, face: 3, value: 4,
+    scenes: { casual: 4, formal: 3, dinner: 2 },
+    reason: '彩笔、贴纸和涂色本一盒配齐，孩子拆开就能安静玩一下午，家长也乐意看到。',
+    pros: ['孩子喜欢', '安全无毒', '收纳方便'],
+    tip: '选可水洗无毒彩笔和加厚纸张，认准安全标识；避开零件过小、适合3岁以下儿童的套装。'
+  }
+];
+
+/* ===== 礼物库：50–150元（上） ===== */
+const CATALOG_T2A = [
+  {
+    id: 'tea-box', name: '品牌茶叶礼盒（红茶/乌龙）', family: 'tea', tag: '健康滋养', tier: 'b2', price: [88, 148],
+    prefs: ['health', 'giftbox'], t: { elder: 5, peer: 5, leader: 5 }, light: 3, face: 4, value: 4,
+    scenes: { casual: 4, formal: 5, dinner: 3 },
+    reason: '茶是拜年桌上的通用语言，礼盒有分量又不张扬，送人稳当又有分寸。',
+    pros: ['体面不出挑', '耐存放', '送人有分寸'],
+    tip: '选红茶、乌龙等大众接受度高的茶类，优先老字号或正规品牌；别买包装豪华却说不清产地和等级的茶。'
+  },
+  {
+    id: 'nuts-box', name: '原味坚果礼盒', family: 'nuts', tag: '零食特产', tier: 'b2', price: [69, 139],
+    prefs: ['snack', 'health', 'giftbox'], t: { elder: 5, peer: 5, leader: 4, kid: 5 }, light: 3, face: 3, value: 4,
+    scenes: { casual: 5, formal: 4, dinner: 4 },
+    reason: '坚果是年货硬通货，原味款老少都能吃，礼盒装摆上桌也够体面。',
+    pros: ['老少皆宜', '耐放不易坏', '礼盒够体面'],
+    tip: '选原味或轻盐、配料表干净的混合坚果；留意生产日期，避开临期清仓和糖衣款。'
+  },
+  {
+    id: 'pastry-box', name: '国风糕点礼盒', family: 'pastry', tag: '零食特产', tier: 'b2', price: [59, 99],
+    prefs: ['snack', 'giftbox'], t: { elder: 5, peer: 4, leader: 4, kid: 4 }, bad: ['sweet'], light: 3, face: 4, value: 4,
+    scenes: { casual: 4, formal: 4, dinner: 3 },
+    reason: '中式糕点自带年味，开盒就能当茶点，摆上桌好看，甜口也讨喜。',
+    pros: ['年味十足', '开盒即分享', '包装好看'],
+    tip: '选保质期短、配料表干净的老字号或本地品牌；怕甜就选咸口酥点，别买色素重的网红款。'
+  },
+  {
+    id: 'jerky-box', name: '牛肉干/猪肉脯礼盒', family: 'jerky', tag: '零食特产', tier: 'b2', price: [59, 118],
+    prefs: ['snack'], t: { elder: 4, peer: 5, leader: 4, kid: 5 }, light: 3, face: 3, value: 4,
+    scenes: { casual: 4, formal: 3, dinner: 3 },
+    reason: '咸香解馋又不占桌面，独立包装干净体面，是零食类里最不容易踩雷的选择。',
+    pros: ['咸口耐吃', '独立包装', '不挑年龄'],
+    tip: '优先原味、五香或黑胡椒，避开蜜汁和糖醋味；看肉质纹理和配料表，别买淀粉感重的合成肉糜款。'
+  },
+  {
+    id: 'honey-box', name: '蜂蜜礼盒', family: 'honey', tag: '健康滋养', tier: 'b2', price: [68, 128],
+    prefs: ['health', 'giftbox'], t: { elder: 5, peer: 4, leader: 4 }, bad: ['sweet'], light: 2, face: 4, value: 4,
+    scenes: { casual: 4, formal: 4, dinner: 2 },
+    reason: '蜂蜜寓意甜甜蜜蜜，早晚冲水就能喝，礼盒装喜庆又不俗气。',
+    pros: ['寓意讨喜', '日常能喝', '包装体面'],
+    tip: '看配料表只有蜂蜜、没有糖浆添加，选正规品牌；送人前确认对方是否忌甜，糖友家庭不要送。'
+  },
+  {
+    id: 'foot-set', name: '艾草足浴包+艾草锤礼盒', family: 'foot-care', tag: '健康滋养', tier: 'b2', price: [59, 99],
+    prefs: ['health', 'home'], t: { elder: 5, peer: 4 }, light: 2, face: 3, value: 5,
+    scenes: { casual: 5, formal: 3, dinner: 2 },
+    reason: '泡脚加捶背是一套完整的放松仪式，价格不贵但体验感很足，收到的人会觉得贴心。',
+    pros: ['组合更显用心', '实用频率高', '不挑体质口味'],
+    tip: '选独立足浴包、无刺鼻药味的款；艾草锤选棉麻外套、可拆洗的，送礼前先闻一下有没有刺鼻香精。'
+  },
+  {
+    id: 'eye-mask', name: '热敷眼罩礼盒', family: 'eye-care', tag: '健康滋养', tier: 'b2', price: [79, 149],
+    prefs: ['health', 'home'], t: { elder: 4, peer: 5, leader: 4 }, light: 3, face: 4, value: 4,
+    scenes: { casual: 3, formal: 4, dinner: 2 },
+    reason: '盯屏久了热敷一下很舒服，礼盒装体面又不挑人，送出去很容易被用起来。',
+    pros: ['缓解疲劳', '使用简单', '体面不张扬'],
+    tip: '选有定时断电、温度可调的款式；优先可拆洗外套，避开三无充电产品，送礼时附一句使用提醒。'
+  },
+  {
+    id: 'ejiao-box', name: '阿胶糕礼盒', family: 'tonic', tag: '健康滋养', tier: 'b2', price: [99, 148],
+    prefs: ['health', 'giftbox'], t: { elder: 5, peer: 4 }, bad: ['sweet', 'supplement'], light: 3, face: 4, value: 3,
+    scenes: { casual: 2, formal: 5, dinner: 3 },
+    reason: '传统滋补礼盒认知度高，包装精致有分量，送给平时注重保养的人尤其稳妥。',
+    pros: ['滋补认知强', '礼盒精致', '耐存放'],
+    tip: '看阿胶含量和配料表，选低糖、正规厂家；送之前确认对方不忌甜、没有慢性病饮食限制。'
+  },
+  {
+    id: 'local-specialty', name: '地方特产干货礼盒（腊味/山珍）', family: 'local-specialty', tag: '零食特产', tier: 'b2', price: [88, 148],
+    prefs: ['snack', 'home'], t: { elder: 5, peer: 4, leader: 4 }, bad: ['bulky'], light: 1, face: 4, value: 4,
+    scenes: { casual: 3, formal: 5, dinner: 5 },
+    reason: '把地方风味装进礼盒，既有心意又有话题，适合正式拜年时撑场面。',
+    pros: ['地方特色浓', '适合团圆饭', '礼盒有分量'],
+    tip: '选腊味、菌菇、笋干等耐放品类，注意生产日期和真空包装；南方送北方、北方送南方都很有话聊。'
+  },
+  {
+    id: 'thermos-box', name: '保温杯礼盒', family: 'thermos', tag: '实用家居', tier: 'b2', price: [79, 139],
+    prefs: ['home', 'giftbox'], t: { elder: 5, peer: 5, leader: 4, kid: 4 }, light: 3, face: 4, value: 4,
+    scenes: { casual: 3, formal: 5, dinner: 2 },
+    reason: '一只好杯子每天都能用，礼盒装拿得出手，日常又百搭，送谁都不出错。',
+    pros: ['天天用得上', '礼盒体面', '颜色好挑选'],
+    tip: '看内胆标注和密封圈材质，选500ml左右、杯口易清洗的款；黑、银、墨绿等克制配色更耐看。'
+  },
+  {
+    id: 'aroma-box', name: '无火香氛礼盒', family: 'aroma', group: 'fragrance', tag: '实用家居', tier: 'b2', price: [69, 129],
+    prefs: ['home', 'giftbox'], t: { elder: 3, peer: 5, leader: 5 }, light: 3, face: 4, value: 3,
+    scenes: { casual: 3, formal: 5, dinner: 2 },
+    reason: '香味是很容易留下记忆的礼物，扩香瓶摆在客厅或工位都好看，拍照也出片。',
+    pros: ['氛围感强', '颜值在线', '不用点火更安全'],
+    tip: '选雪松、白茶、桂花等不挑人的淡香型，避开浓烈甜香；确认对方家里没有孕妇、婴幼儿或宠物。'
+  }
+];
+
+/* ===== 礼物库：50–150元（下） ===== */
+const CATALOG_T2B = [
+  {
+    id: 'kitchen-set', name: '厨房密封罐/保鲜盒礼盒', family: 'kitchen', tag: '实用家居', tier: 'b2', price: [59, 119],
+    prefs: ['home'], t: { elder: 5, peer: 4 }, bad: ['bulky'], light: 1, face: 2, value: 5,
+    scenes: { casual: 4, formal: 2, dinner: 3 },
+    reason: '过年囤干货、装剩菜都用得上，一套齐全的保鲜收纳，比花哨摆件实在得多。',
+    pros: ['厨房刚需', '一套齐全', '耐用易清洁'],
+    tip: '选食品级PP或玻璃材质、可叠放、盖子密封性好的套装；避开图案廉价、配件太多用不上的组合。'
+  },
+  {
+    id: 'tea-set', name: '旅行茶具/新中式茶具礼盒', family: 'tea-set', tag: '颜值礼盒', tier: 'b2', price: [89, 149],
+    prefs: ['giftbox', 'home'], t: { elder: 5, peer: 4, leader: 5 }, light: 2, face: 5, value: 3,
+    scenes: { casual: 2, formal: 5, dinner: 2 },
+    reason: '一壶两杯的旅行茶具既有仪式感又不占地方，送爱喝茶的人几乎不会闲置。',
+    pros: ['仪式感强', '包装体面', '收纳方便'],
+    tip: '选陶瓷或耐热玻璃、带便携收纳包的款式；检查杯口是否圆润、配件是否齐全，送礼前不要拆封。'
+  },
+  {
+    id: 'care-box', name: '护手霜润唇膏护理礼盒', family: 'hand-care', tag: '颜值礼盒', tier: 'b2', price: [59, 99],
+    prefs: ['giftbox', 'home'], t: { elder: 4, peer: 5, leader: 4 }, light: 3, face: 4, value: 4,
+    scenes: { casual: 3, formal: 4, dinner: 2 },
+    reason: '秋冬护理是刚需，礼盒精致但价格不扎眼，送人自然又有心意。',
+    pros: ['实用不闲置', '精致有面子', '轻巧好携带'],
+    tip: '选无香或淡香、主打保湿的套装；避开包装像药品的款式，对香味敏感的人优先乳木果或凡士林款。'
+  },
+  {
+    id: 'blanket-box', name: '四季薄毯/沙发盖毯礼盒', family: 'bedding', tag: '实用家居', tier: 'b2', price: [89, 149],
+    prefs: ['home'], t: { elder: 5, peer: 4 }, light: 2, face: 3, value: 4,
+    scenes: { casual: 5, formal: 2, dinner: 2 },
+    reason: '毯子在家看电视、午休都能用，礼盒装比想象中轻便，是很有温度的年货。',
+    pros: ['居家实用', '有温暖感', '不挑年龄'],
+    tip: '选A类面料、可机洗的针织或珊瑚绒薄毯；颜色选燕麦、豆沙、雾霾蓝，避开大logo和夸张花纹。'
+  },
+  {
+    id: 'kid-thermos', name: '儿童保温杯礼盒', family: 'kid-thermos', tag: '实用家居', tier: 'b2', price: [69, 129],
+    prefs: ['home', 'health', 'giftbox'], t: { kid: 5 }, light: 3, face: 3, value: 4,
+    scenes: { casual: 4, formal: 3, dinner: 2 },
+    reason: '孩子上学、出门都用得上，卡通礼盒有惊喜感，家长也愿意收。',
+    pros: ['日常刚需', '礼盒有惊喜', '安全实用'],
+    tip: '选316不锈钢内胆、带吸管或直饮双盖的款式；避开小零件易脱落、无品牌信息的卡通杯。'
+  },
+  {
+    id: 'kid-lamp', name: '儿童护眼台灯', family: 'kid-lamp', tag: '实用家居', tier: 'b2', price: [89, 149],
+    prefs: ['home', 'health', 'giftbox'], t: { kid: 5 }, light: 3, face: 3, value: 4,
+    scenes: { casual: 3, formal: 4, dinner: 2 },
+    reason: '写作业和阅读都用得上，护眼是家长最在意的点，送礼既有心意又显周到。',
+    pros: ['家长认可', '使用周期长', '实用不闲置'],
+    tip: '认准国AA级照度或国家CCC认证，选无可视频闪、显色指数高的款式；送前确认是否需要插电。'
+  },
+  {
+    id: 'kid-art-box', name: '儿童绘画文具礼盒', family: 'kid-art', tag: '颜值礼盒', tier: 'b2', price: [69, 119],
+    prefs: ['giftbox', 'home'], t: { kid: 5 }, light: 3, face: 3, value: 4,
+    scenes: { casual: 4, formal: 3, dinner: 2 },
+    reason: '一盒画笔和手工材料能安静玩一下午，包装热闹但不廉价，孩子拆开就会开心。',
+    pros: ['孩子喜欢', '培养专注', '收纳方便'],
+    tip: '选水彩笔、油画棒、安全剪刀等基础组合，认准安全无毒标识；避开零件过小、适合3岁以下儿童的套装。'
+  },
+  {
+    id: 'kid-oral', name: '儿童电动牙刷礼盒', family: 'kid-oral', tag: '实用家居', tier: 'b2', price: [89, 149],
+    prefs: ['home', 'health', 'giftbox'], t: { kid: 5 }, light: 3, face: 3, value: 4,
+    scenes: { casual: 3, formal: 4, dinner: 2 },
+    reason: '口腔护理是高频刚需，卡通刷头和礼盒装让孩子更愿意刷牙，家长也省心。',
+    pros: ['每天都能用', '家长省心', '礼盒有仪式感'],
+    tip: '选小刷头、软毛、分龄设计的儿童款，确认防水等级和售后；给3岁以下孩子送前先问家长。'
+  },
+  {
+    id: 'kid-blocks', name: '儿童益智拼图/积木礼盒', family: 'kid-toy', tag: '颜值礼盒', tier: 'b2', price: [69, 139],
+    prefs: ['giftbox'], t: { kid: 5 }, bad: ['bulky'], light: 2, face: 3, value: 4,
+    scenes: { casual: 4, formal: 3, dinner: 3 },
+    reason: '动手又动脑，拼完有成就感，比纯吃吃喝喝的礼物更耐玩。',
+    pros: ['耐玩不腻', '亲子可互动', '包装有分量'],
+    tip: '按年龄选大颗粒或进阶款，认准3C认证和环保油墨；不确定年龄就选场景类拼图，接受度更广。'
+  },
+  {
+    id: 'kid-seaweed', name: '原味海苔零食礼盒', family: 'seaweed', tag: '零食特产', tier: 'b2', price: [59, 89],
+    prefs: ['snack'], t: { kid: 5 }, light: 3, face: 2, value: 4,
+    scenes: { casual: 4, formal: 2, dinner: 2 },
+    reason: '海苔咸香酥脆，小朋友接受度高，大盒里有独立小包，分享和保存都省心。',
+    pros: ['孩子爱吃', '低糖咸口', '独立小包'],
+    tip: '看配料表选紫菜、植物油、盐为主的原味款，避开夹心、蜜汁和海苔脆片类高糖零食。'
+  },
+  {
+    id: 'savory-tea-snack', name: '咸香茶点小礼盒', family: 'tea-snack', tag: '零食特产', tier: 'b2', price: [59, 109],
+    prefs: ['snack', 'giftbox'], t: { elder: 5, peer: 4, leader: 5 }, light: 3, face: 3, value: 4,
+    scenes: { casual: 5, formal: 4, dinner: 3 },
+    reason: '豆干、笋干、花生、咸酥小点都不甜，配茶配酒都合适，串门坐下就能拆开分享。',
+    pros: ['咸口不腻', '开盒就能分享', '轻巧好带'],
+    tip: '选独立小包、低盐配方的咸口茶点，避开蜜汁、糖衣类；确认保质期和配料表，别买散装无标签的。'
+  }
+];
+
+/* ===== 礼物库：150–300元（上） ===== */
+const CATALOG_T3A = [
+  {
+    id: 'tea-premium', name: '精品茶叶礼盒（岩茶/普洱/龙井）', family: 'tea', tag: '健康滋养', tier: 'b3', price: [168, 298],
+    prefs: ['health', 'giftbox'], t: { elder: 5, peer: 5, leader: 5 }, light: 3, face: 5, value: 4,
+    scenes: { casual: 3, formal: 5, dinner: 3 },
+    reason: '茶叶礼盒是正式拜年的安全牌，价位体面又不张扬，送出手很有分寸。',
+    pros: ['体面有分寸', '耐存放', '大众认知高'],
+    tip: '选知名产区或老字号，看清净含量、等级和生产日期；别为豪华木盒买单，茶叶本身比包装重要。'
+  },
+  {
+    id: 'dry-goods', name: '滋补干货礼盒（红枣/枸杞/银耳/桂圆）', family: 'dry-goods', tag: '健康滋养', tier: 'b3', price: [158, 268],
+    prefs: ['health'], t: { elder: 5, peer: 4, leader: 3 }, light: 3, face: 4, value: 5,
+    scenes: { casual: 4, formal: 4, dinner: 3 },
+    reason: '都是厨房里用得上的滋补食材，煲汤、泡水、煮粥都方便，比概念型保健品更实在。',
+    pros: ['食材实在', '做法百搭', '接受度高'],
+    tip: '选无硫熏、颜色自然、独立小包装的干货；看配料表只有食材本身，别买打着滋补旗号的三无产品。'
+  },
+  {
+    id: 'mountain-nuts', name: '高端山珍/坚果礼盒', family: 'mountain-nuts', group: 'mountain-nuts', tag: '零食特产', tier: 'b3', price: [158, 268],
+    prefs: ['snack', 'health', 'giftbox'], t: { elder: 5, peer: 5, leader: 5, kid: 1 }, light: 3, face: 5, value: 4,
+    scenes: { casual: 3, formal: 5, dinner: 4 },
+    reason: '山珍和坚果组合既有年货感又健康，礼盒设计大气，正式拜年拎着很有面子。',
+    pros: ['礼盒大气', '咸甜都不挑', '团圆饭能分享'],
+    tip: '选原味坚果加菌菇、笋干等耐放山珍，确认独立分装和保质期；别选过度镀金、实际内容很少的礼盒。'
+  },
+  {
+    id: 'seafood-box', name: '海鲜干货/腊味特产礼盒', family: 'seafood', tag: '零食特产', tier: 'b3', price: [168, 298],
+    prefs: ['snack'], t: { elder: 5, peer: 4, leader: 4 }, bad: ['bulky'], light: 1, face: 5, value: 4,
+    scenes: { casual: 2, formal: 5, dinner: 5 },
+    reason: '团圆饭加一道硬菜，地方特产又有话题，是正式登门时很实在的年礼。',
+    pros: ['餐桌硬菜', '地方特色强', '分量感足'],
+    tip: '选真空包装、有SC标识、日期新鲜的产品；确认对方家里方便保存，送之前问一句忌不忌海鲜。'
+  },
+  {
+    id: 'bedding-set', name: '纯棉四件套礼盒', family: 'bedding', tag: '实用家居', tier: 'b3', price: [199, 299],
+    prefs: ['home', 'giftbox'], t: { elder: 5, peer: 4, leader: 3 }, bad: ['bulky'], light: 1, face: 4, value: 4,
+    scenes: { casual: 3, formal: 5, dinner: 2 },
+    reason: '床品每天都要接触，好面料带来的舒服很实在，礼盒装也足够体面。',
+    pros: ['每天用得上', '使用周期长', '礼盒体面'],
+    tip: '选100%棉、60支以上、A类标准，颜色选素雅低饱和；送人前确认床的尺寸，1.8米床最稳妥。'
+  },
+  {
+    id: 'aroma-premium', name: '无火香氛/香薰礼盒（高端）', family: 'aroma', group: 'fragrance', tag: '实用家居', tier: 'b3', price: [159, 259],
+    prefs: ['home', 'giftbox'], t: { elder: 3, peer: 5, leader: 5 }, light: 3, face: 5, value: 3,
+    scenes: { casual: 3, formal: 5, dinner: 2 },
+    reason: '大瓶扩香加香氛蜡烛的组合很有生活质感，放在客厅或办公室都显品味。',
+    pros: ['质感高级', '氛围感强', '适合拍照'],
+    tip: '选木质调、茶香、桂花等克制香型，避开过甜果香；确认对方家里没有孕妇、婴幼儿或宠物再送。'
+  },
+  {
+    id: 'health-kettle', name: '养生壶/迷你电炖杯礼盒', family: 'appliance', tag: '实用家居', tier: 'b3', price: [169, 269],
+    prefs: ['home', 'health', 'giftbox'], t: { elder: 5, peer: 4, leader: 4 }, light: 2, face: 4, value: 4,
+    scenes: { casual: 4, formal: 4, dinner: 3 },
+    reason: '煮茶、炖汤、热奶都能用，冬天尤其高频，是看起来贵但很实用的年礼。',
+    pros: ['使用场景多', '冬天高频', '礼盒显档次'],
+    tip: '选高硼硅玻璃壶身、带防干烧和保温功能的款式；确认容量适合1–2人，送前问一句家里有没有同类小家电。'
+  },
+  {
+    id: 'pillow-box', name: '乳胶枕/记忆枕礼盒', family: 'pillow', tag: '实用家居', tier: 'b3', price: [159, 279],
+    prefs: ['home', 'health'], t: { elder: 5, peer: 4, leader: 4 }, light: 2, face: 4, value: 4,
+    scenes: { casual: 4, formal: 4, dinner: 2 },
+    reason: '睡眠是每天都需要的刚需，一只支撑合适的枕头比摆件更贴心。',
+    pros: ['每天使用', '健康关怀', '包装体面'],
+    tip: '选高低可调、有透气孔、A类面料的款式；优先波浪形基础款，别选气味重的劣质乳胶。'
+  },
+  {
+    id: 'tea-set-premium', name: '新中式茶具礼盒', family: 'tea-set', tag: '颜值礼盒', tier: 'b3', price: [159, 268],
+    prefs: ['giftbox', 'home'], t: { elder: 5, peer: 4, leader: 5 }, light: 2, face: 5, value: 4,
+    scenes: { casual: 3, formal: 5, dinner: 2 },
+    reason: '茶具自带仪式感和东方审美，送礼体面又有文化味，摆在家里也好看。',
+    pros: ['东方审美', '体面有文化', '使用周期长'],
+    tip: '选德化白瓷、汝窑风或耐热玻璃，检查釉面是否均匀；配两只品茗杯最实用，别选造型复杂难清洗的。'
+  },
+  {
+    id: 'scarf-box', name: '羊毛混纺围巾礼盒', family: 'scarf', tag: '颜值礼盒', tier: 'b3', price: [158, 258],
+    prefs: ['giftbox', 'home'], t: { elder: 5, peer: 5, leader: 5 }, light: 3, face: 5, value: 4,
+    scenes: { casual: 3, formal: 5, dinner: 2 },
+    reason: '围巾是冬天最应景的体面礼物，保暖又提气色，礼盒装拿得出手，均码也不挑人。',
+    pros: ['应季保暖', '显气质', '礼盒精致'],
+    tip: '选羊毛或羊绒混纺、手感柔软不扎的款式，颜色选燕麦、驼色、酒红；看水洗标成分，别买起球严重的化纤。'
+  }
+];
+
+/* ===== 礼物库：150–300元（下） ===== */
+const CATALOG_T3B = [
+  {
+    id: 'care-premium', name: '香氛洗护礼盒', family: 'care', group: 'fragrance', tag: '颜值礼盒', tier: 'b3', price: [159, 259],
+    prefs: ['giftbox', 'home'], t: { elder: 4, peer: 5, leader: 5 }, light: 3, face: 5, value: 4,
+    scenes: { casual: 3, formal: 5, dinner: 2 },
+    reason: '洗手液、护手霜、香氛皂的体面组合，实用又有生活美学，放洗手台天天都能看到。',
+    pros: ['日常高频', '颜值高级', '不挑口味'],
+    tip: '选淡香、无刺激配方，优先有正规备案的个护品牌；避开香味过浓的套装，对香味敏感就选无香或草本香。'
+  },
+  {
+    id: 'kid-bag', name: '护脊书包礼盒', family: 'kid-bag', tag: '实用家居', tier: 'b3', price: [159, 259],
+    prefs: ['home', 'health', 'giftbox'], t: { kid: 5 }, light: 3, face: 4, value: 4,
+    scenes: { casual: 2, formal: 4, dinner: 2 },
+    reason: '书包每天都要背，护脊设计是家长最看重的点，礼盒装让孩子开学也有仪式感。',
+    pros: ['家长认可', '每天使用', '礼盒有仪式感'],
+    tip: '选轻量化护脊背板、反光条、分龄尺寸的款式；颜色让孩子自己挑，送前先问家长是否已经买了书包。'
+  },
+  {
+    id: 'kid-lamp-plus', name: '儿童护眼台灯（进阶款）', family: 'kid-lamp', tag: '实用家居', tier: 'b3', price: [159, 259],
+    prefs: ['home', 'health', 'giftbox'], t: { kid: 5 }, light: 3, face: 4, value: 4,
+    scenes: { casual: 2, formal: 4, dinner: 2 },
+    reason: '进阶款在照度、显色和调光上更到位，陪孩子写作业很多年，是家长最认可的礼物之一。',
+    pros: ['使用周期长', '家长认可', '光线更舒适'],
+    tip: '认准国AA级照度、CCC认证和无频闪检测；确认桌面空间和插座位置，优先可调色温的款式。'
+  },
+  {
+    id: 'kid-oral-plus', name: '儿童电动牙刷礼盒（进阶款）', family: 'kid-oral', tag: '实用家居', tier: 'b3', price: [159, 259],
+    prefs: ['home', 'health', 'giftbox'], t: { kid: 5 }, light: 3, face: 4, value: 4,
+    scenes: { casual: 2, formal: 4, dinner: 2 },
+    reason: '进阶款清洁力和续航更稳，刷头分龄，礼盒有惊喜感，能用一两年不闲置。',
+    pros: ['每天使用', '分龄护龈', '礼盒有惊喜'],
+    tip: '选分龄软毛刷头、防水等级高的正规品牌，确认后续刷头好买；给低龄孩子选趣味互动款。'
+  },
+  {
+    id: 'kid-journal', name: '儿童手账绘画礼盒', family: 'kid-art', tag: '颜值礼盒', tier: 'b3', price: [158, 238],
+    prefs: ['giftbox', 'home'], t: { kid: 5 }, light: 3, face: 4, value: 4,
+    scenes: { casual: 4, formal: 3, dinner: 2 },
+    reason: '手账、贴纸和彩笔一盒配齐，既能练字画画又能记录春节，比普通玩具更有留存感。',
+    pros: ['玩法丰富', '锻炼专注', '成品可收藏'],
+    tip: '选纸张厚实、可水洗无毒彩笔和主题贴纸；避开零件过小、风格过于低龄的套装，先问孩子年龄。'
+  },
+  {
+    id: 'jerky-premium', name: '手撕牛肉干/肉脯大礼盒', family: 'jerky', tag: '零食特产', tier: 'b3', price: [158, 258],
+    prefs: ['snack'], t: { elder: 4, peer: 5, leader: 4, kid: 5 }, light: 3, face: 4, value: 4,
+    scenes: { casual: 3, formal: 4, dinner: 3 },
+    reason: '大礼盒分量足、口味稳，咸香不甜，摆茶几上就能招待一屋子人，热闹又得体。',
+    pros: ['咸口耐吃', '分量够足', '独立分装'],
+    tip: '选原味、五香或黑胡椒，避开蜜汁和糖醋味；看肉质纹理和配料表，别买淀粉感重的合成肉糜款。'
+  },
+  {
+    id: 'kid-snack-box', name: '儿童海苔肉脯零食礼盒', family: 'kid-snack', tag: '零食特产', tier: 'b3', price: [158, 238],
+    prefs: ['snack'], t: { kid: 5 }, light: 3, face: 3, value: 4,
+    scenes: { casual: 4, formal: 2, dinner: 2 },
+    reason: '海苔和肉脯都是咸口零食，独立小包适合分享，孩子吃得开心，家长也不担心太甜。',
+    pros: ['咸口不腻', '独立小包', '孩子爱吃'],
+    tip: '看配料表选原味、低盐款，避开蜜汁、夹心和糖衣类；确认生产日期新鲜，别买散装无标签的产品。'
+  },
+  {
+    id: 'tea-snack-box', name: '名茶+咸点茶食礼盒', family: 'tea-snack', tag: '零食特产', tier: 'b3', price: [158, 268],
+    prefs: ['snack', 'giftbox'], t: { elder: 5, peer: 4, leader: 5 }, light: 3, face: 5, value: 4,
+    scenes: { casual: 3, formal: 5, dinner: 3 },
+    reason: '一盒茶配几样咸口茶食，拜年坐下就能拆开分享，体面又有话题，不甜不腻。',
+    pros: ['茶点都齐全', '咸口不腻', '礼盒很体面'],
+    tip: '选原味坚果、咸酥饼干、豆干等不甜茶食，确认茶叶和点心都有独立包装与清晰日期。'
+  }
+];
+
+/* ===== 礼物库：300元以上（上） ===== */
+const CATALOG_T4A = [
+  {
+    id: 'tea-luxury', name: '核心产区精品茶叶礼盒', family: 'tea', tag: '健康滋养', tier: 'b4', price: [328, 598],
+    prefs: ['health', 'giftbox'], t: { elder: 5, peer: 5, leader: 5 }, light: 3, face: 5, value: 4,
+    scenes: { casual: 2, formal: 5, dinner: 3 },
+    reason: '预算充足时，茶叶是最稳的体面礼：有文化、有回甘、不张扬，收礼的人多半受用。',
+    pros: ['高端体面', '耐存放', '送人有分寸'],
+    tip: '选核心产区、明确等级和年份的茶，优先老字号或品牌直营；别为木盒、茶具等赠品溢价，先看茶叶净含量。'
+  },
+  {
+    id: 'mountain-organic', name: '高端山珍/有机干货礼盒', family: 'mountain-organic', group: 'mountain-nuts', tag: '健康滋养', tier: 'b4', price: [328, 498],
+    prefs: ['health', 'snack', 'giftbox'], t: { elder: 5, peer: 5, leader: 5, kid: 1 }, light: 3, face: 5, value: 4,
+    scenes: { casual: 3, formal: 5, dinner: 4 },
+    reason: '有机山珍和滋补干货实用又体面，既有年货的丰盛感，也不会像保健品那样让人有负担。',
+    pros: ['高端不浮夸', '餐桌用得上', '多数场合都合适'],
+    tip: '看有机认证、产地和独立包装，优先菌菇、银耳、笋干等通用品类；别买过度包装、内容物含糊的礼盒。'
+  },
+  {
+    id: 'tonic-luxury', name: '燕窝/参茸滋补礼盒', family: 'tonic', tag: '健康滋养', tier: 'b4', price: [328, 598],
+    prefs: ['health', 'giftbox'], t: { elder: 5, peer: 4, leader: 4 }, bad: ['supplement'], light: 3, face: 5, value: 3,
+    scenes: { casual: 1, formal: 5, dinner: 3 },
+    reason: '传统高端滋补品，礼盒气场足，适合预算充足、关系重要且对方平时有滋补习惯的场景。',
+    pros: ['高端滋补', '礼盒有分量', '送礼有面子'],
+    tip: '选有溯源码、正规批号的产品，优先知名品牌；送前确认对方体质和饮食禁忌，别买来路不明的散装货。'
+  },
+  {
+    id: 'nuts-luxury', name: '高端坚果+山珍双拼礼盒', family: 'nuts', group: 'mountain-nuts', tag: '零食特产', tier: 'b4', price: [328, 498],
+    prefs: ['snack', 'giftbox', 'health'], t: { elder: 5, peer: 5, leader: 5, kid: 2 }, light: 3, face: 5, value: 4,
+    scenes: { casual: 3, formal: 5, dinner: 4 },
+    reason: '坚果和山珍都是团圆桌上的硬通货，双拼礼盒分量感足，甜咸不挑，收礼的人没有负担。',
+    pros: ['分量感足', '甜咸不挑', '全家能分享'],
+    tip: '选原味坚果加菌菇、笋干，确认独立分装和保质期；别买坚果占比很低、用罐子撑场面的礼盒。'
+  },
+  {
+    id: 'seafood-luxury', name: '海鲜干货/高端腊味礼盒', family: 'seafood', tag: '零食特产', tier: 'b4', price: [328, 498],
+    prefs: ['snack'], t: { elder: 5, peer: 4, leader: 4 }, bad: ['bulky'], light: 1, face: 5, value: 4,
+    scenes: { casual: 2, formal: 5, dinner: 5 },
+    reason: '高端海味或腊味是年夜饭的硬菜担当，地方特色浓，正式登门时拎着很大气。',
+    pros: ['年夜饭硬菜', '地方特色强', '分量感足'],
+    tip: '选有SC标识、干度足、日期新鲜的产品，优先知名产地；提前确认对方是否忌海鲜、是否方便冷藏。'
+  },
+  {
+    id: 'bedding-luxury', name: '高支纯棉四件套/床品礼盒', family: 'bedding', tag: '实用家居', tier: 'b4', price: [328, 598],
+    prefs: ['home', 'giftbox'], t: { elder: 5, peer: 4, leader: 4 }, bad: ['bulky'], light: 1, face: 5, value: 4,
+    scenes: { casual: 2, formal: 5, dinner: 2 },
+    reason: '预算到位时，一套好床品能明显提升每天睡眠体验，体面又实用，不会闲置。',
+    pros: ['每天受益', '品质感强', '礼盒体面'],
+    tip: '选100%长绒棉、60支以上、A类标准，颜色选低饱和高级色；提前确认床的尺寸，1.8米床最通用。'
+  },
+  {
+    id: 'aroma-luxury', name: '高端无火香氛/家居香氛礼盒', family: 'aroma', group: 'fragrance', tag: '实用家居', tier: 'b4', price: [328, 498],
+    prefs: ['home', 'giftbox'], t: { elder: 3, peer: 5, leader: 5 }, light: 3, face: 5, value: 3,
+    scenes: { casual: 2, formal: 5, dinner: 2 },
+    reason: '高阶香氛礼盒是很有生活审美的礼物，包装高级、不占地方，适合送讲究生活品质的人。',
+    pros: ['审美在线', '包装高级', '不占地方'],
+    tip: '选木质调、茶香、桂花等中性香型，确认对方无孕妇、婴幼儿或宠物；留好包装袋和购买凭证。'
+  },
+  {
+    id: 'toothbrush-luxury', name: '电动牙刷礼盒（成人口腔护理）', family: 'oral', tag: '实用家居', tier: 'b4', price: [329, 499],
+    prefs: ['home', 'health', 'giftbox'], t: { elder: 4, peer: 5, leader: 5 }, light: 3, face: 4, value: 4,
+    scenes: { casual: 3, formal: 4, dinner: 2 },
+    reason: '电动牙刷是提升日常幸福感的小家电，礼盒装干净体面，日常又实用，送出手不越界。',
+    pros: ['每天使用', '礼盒干净体面', '科技感强'],
+    tip: '选大品牌、带压力感应和多种刷头套餐的款；可选操作简单的模式，包装颜色避开过于私密的色系。'
+  },
+  {
+    id: 'neck-massager', name: '颈椎按摩仪旗舰礼盒', family: 'massage', tag: '健康滋养', tier: 'b4', price: [329, 499],
+    prefs: ['health', 'home', 'giftbox'], t: { elder: 5, peer: 5, leader: 5 }, light: 3, face: 5, value: 4,
+    scenes: { casual: 3, formal: 5, dinner: 2 },
+    reason: '久坐、低头族都用得上，旗舰礼盒有科技感又有健康关怀，体面且不挑口味。',
+    pros: ['健康关怀', '科技体面', '使用频率高'],
+    tip: '选有正规备案或大品牌、力度可调的款；避开电流刺痛感强的低价货，送前确认对方没有颈椎禁忌。'
+  }
+];
+
+/* ===== 礼物库：300元以上（下） ===== */
+const CATALOG_T4B = [
+  {
+    id: 'tea-set-luxury', name: '新中式茶具/陶瓷礼盒（高端）', family: 'tea-set', tag: '颜值礼盒', tier: 'b4', price: [328, 568],
+    prefs: ['giftbox', 'home'], t: { elder: 5, peer: 4, leader: 5 }, light: 2, face: 5, value: 4,
+    scenes: { casual: 2, formal: 5, dinner: 2 },
+    reason: '一套有设计感的茶具既有东方气韵又有实用价值，适合送给重视生活品质的人。',
+    pros: ['东方高级感', '耐用不过时', '体面有文化'],
+    tip: '选手工釉色均匀、器型经典的成套茶具，确认是否可进洗碗机；釉色选素雅款，比大面积金色更耐看。'
+  },
+  {
+    id: 'scarf-luxury', name: '羊绒混纺围巾礼盒', family: 'scarf', tag: '颜值礼盒', tier: 'b4', price: [329, 598],
+    prefs: ['giftbox', 'home'], t: { elder: 5, peer: 5, leader: 5 }, light: 3, face: 5, value: 4,
+    scenes: { casual: 2, formal: 5, dinner: 2 },
+    reason: '高品质围巾是冬天最体面的穿戴礼，保暖、显气质、不挑尺码，礼盒装很有档次。',
+    pros: ['应季保暖', '不挑尺码', '礼盒高级'],
+    tip: '看羊绒含量和水洗标，选燕麦、驼色、酒红等百搭色；别买扎皮肤的化纤仿羊绒，留好吊牌方便换色。'
+  },
+  {
+    id: 'care-luxury', name: '高端香氛洗护礼盒', family: 'care', group: 'fragrance', tag: '颜值礼盒', tier: 'b4', price: [328, 498],
+    prefs: ['giftbox', 'home'], t: { elder: 4, peer: 5, leader: 5 }, light: 3, face: 5, value: 4,
+    scenes: { casual: 2, formal: 5, dinner: 2 },
+    reason: '一套有高级感的洗护礼盒，实用、好看、每天都能用，体面又不显刻意。',
+    pros: ['高级实用', '日常高频', '包装得体'],
+    tip: '选正规备案、淡香型的高端个护品牌，避开浓烈香精味；送人前确认包装上不要出现敏感价格标签。'
+  },
+  {
+    id: 'kid-snack-luxury', name: '儿童原味零食年货大礼盒（坚果+海苔+肉脯）', family: 'kid-snack', tag: '零食特产', tier: 'b4', price: [328, 468],
+    prefs: ['snack', 'giftbox'], t: { kid: 5 }, light: 3, face: 5, value: 4,
+    scenes: { casual: 4, formal: 3, dinner: 2 },
+    reason: '坚果、海苔、肉脯都是咸香口味，没有齁甜零食，大礼盒拆开够一大家子孩子分享。',
+    pros: ['咸口不腻', '量足能分享', '包装有年味'],
+    tip: '看配料表选原味或低盐款，避开蜜汁、夹心和糖衣类；确认生产日期新鲜，别买散装无标签的产品。'
+  },
+  {
+    id: 'jerky-luxury', name: '手撕牛肉干尊享礼盒', family: 'jerky', tag: '零食特产', tier: 'b4', price: [328, 468],
+    prefs: ['snack'], t: { elder: 4, peer: 5, leader: 4, kid: 5 }, light: 3, face: 4, value: 4,
+    scenes: { casual: 3, formal: 4, dinner: 3 },
+    reason: '尊享礼盒分量足、口味稳，咸香不甜，摆茶几上就能招待一屋子人，热闹又拿得出手。',
+    pros: ['咸口耐吃', '分量够足', '独立分装'],
+    tip: '选原味、五香或黑胡椒，避开蜜汁和糖醋味；看肉质纹理和配料表，别买淀粉感重的合成肉糜款。'
+  },
+  {
+    id: 'kid-bag-luxury', name: '儿童护脊书包旗舰礼盒', family: 'kid-bag', tag: '实用家居', tier: 'b4', price: [329, 499],
+    prefs: ['home', 'health', 'giftbox'], t: { kid: 5 }, light: 3, face: 4, value: 4,
+    scenes: { casual: 2, formal: 4, dinner: 2 },
+    reason: '旗舰护脊书包轻量又专业，每天上学都背，家长觉得实用，孩子收到也有开学仪式感。',
+    pros: ['每天使用', '家长认可', '轻量护脊'],
+    tip: '按身高选尺码，优先轻量化护脊背板、反光条和透气背垫；先问家长是否已买书包，避免撞款。'
+  },
+  {
+    id: 'kid-lamp-luxury', name: '儿童护眼台灯旗舰款', family: 'kid-lamp', tag: '实用家居', tier: 'b4', price: [329, 499],
+    prefs: ['home', 'health', 'giftbox'], t: { kid: 5 }, light: 3, face: 4, value: 4,
+    scenes: { casual: 2, formal: 4, dinner: 2 },
+    reason: '旗舰护眼灯在照度、显色和智能调光上更到位，陪孩子写作业很多年，是家长最认可的礼物之一。',
+    pros: ['使用周期长', '家长认可', '科技感强'],
+    tip: '认准国AA级照度、CCC认证和无频闪检测；确认桌面空间和插座位置，优先可调色温款。'
+  },
+  {
+    id: 'kid-oral-luxury', name: '儿童电动牙刷旗舰礼盒', family: 'kid-oral', tag: '实用家居', tier: 'b4', price: [329, 459],
+    prefs: ['home', 'health', 'giftbox'], t: { kid: 5 }, light: 3, face: 4, value: 4,
+    scenes: { casual: 2, formal: 4, dinner: 2 },
+    reason: '旗舰儿童电动牙刷清洁力更强、刷头分龄，礼盒有惊喜感，能用一两年不闲置。',
+    pros: ['每天使用', '分龄护龈', '礼盒有惊喜'],
+    tip: '选分龄刷头、软毛、防水等级高的正规品牌，确认后续刷头好买；给低龄孩子选趣味互动款。'
+  },
+  {
+    id: 'kid-gift-luxury', name: '儿童进阶益智礼盒（科学实验/编程积木）', family: 'kid-toy', tag: '颜值礼盒', tier: 'b4', price: [328, 498],
+    prefs: ['giftbox'], t: { kid: 5 }, bad: ['bulky'], light: 2, face: 4, value: 4,
+    scenes: { casual: 3, formal: 4, dinner: 2 },
+    reason: '进阶科学实验或编程积木能让孩子放下屏幕动手探索，玩得久，家长也觉得有营养。',
+    pros: ['动手动脑', '玩得持久', '包装有分量'],
+    tip: '按年龄选低年级或高年级套装，认准3C认证和无毒材料；避开零件过小、需要家长大量陪同的复杂款。'
+  }
+];
+
+/* ===== 推荐引擎 ===== */
+const CATALOG = [].concat(CATALOG_T1, CATALOG_T2A, CATALOG_T2B, CATALOG_T3A, CATALOG_T3B, CATALOG_T4A, CATALOG_T4B);
+const QUESTION_KEYS = ['target', 'budget', 'pref', 'avoid', 'scene', 'extra'];
+
+function formatPrice(price) {
+  return price[0] + '–' + price[1] + ' 元';
+}
+
+function splitName(name) {
+  const m = name.match(/^(.+?)（(.+?)）$/);
+  return m ? { main: m[1], sub: m[2] } : { main: name, sub: '' };
+}
+
+function getEligible(ans) {
+  return CATALOG.filter(function (item) {
+    if (item.tier !== ans.budget) return false;
+    if (!(item.t[ans.target] > 0)) return false;
+    if (ans.avoid !== 'none' && (item.bad || []).indexOf(ans.avoid) !== -1) return false;
+    return true;
+  });
+}
+
+function scoreItem(item, ans) {
+  let s = (item.t[ans.target] || 0) * 2.2;
+  s += item.prefs.indexOf(ans.pref) !== -1 ? 16 : -8;
+  const sceneScore = item.scenes && item.scenes[ans.scene] != null ? item.scenes[ans.scene] : 3;
+  s += sceneScore * 2.2;
+  if (ans.extra === 'value') {
+    const b = DIM.budget[ans.budget];
+    const mid = (item.price[0] + item.price[1]) / 2;
+    const pos = Math.min(1, Math.max(0, (mid - b.min) / (b.max - b.min)));
+    s += item.value * 3 - pos * 5;
+  } else if (ans.extra === 'face') {
+    s += item.face * 3.2;
+  } else if (ans.extra === 'light') {
+    s += (item.light - 1) * 7;
+  }
+  return s;
+}
+
+function selectGifts(eligible, ans) {
+  const picked = [];
+  function takeFrom(list) {
+    while (picked.length < 3) {
+      let best = null;
+      let bestScore = -Infinity;
+      for (const item of list) {
+        if (picked.indexOf(item) !== -1) continue;
+        let s = scoreItem(item, ans);
+        for (const p of picked) {
+          if (p.family === item.family || (p.group && item.group && p.group === item.group)) s -= 7.5;
+        }
+        if (!best || s > bestScore || (s === bestScore && item.id < best.id)) {
+          best = item;
+          bestScore = s;
+        }
+      }
+      if (!best) break;
+      picked.push(best);
+    }
+  }
+  takeFrom(eligible.filter(function (i) { return i.prefs.indexOf(ans.pref) !== -1; }));
+  if (picked.length < 3) takeFrom(eligible);
+  return picked;
+}
+
+function buildAvoid(ans) {
+  const list = [];
+  function add(text) {
+    if (text && list.indexOf(text) === -1 && list.length < 3) list.push(text);
+  }
+  add(ans.avoid !== 'none' ? AVOID_SPECIAL[ans.avoid] : SCENE_SPECIAL[ans.scene]);
+  for (const t of AVOID_BASE[ans.target]) add(t);
+  return list;
+}
+
+function buildTips(ans) {
+  return [TALK[ans.target], PACK[ans.scene], EXTRA_TIP[ans.extra]];
+}
+
+function buildResult(ans) {
+  const target = DIM.target[ans.target];
+  const budget = DIM.budget[ans.budget];
+  const scene = DIM.scene[ans.scene];
+  const eligible = getEligible(ans);
+  const picked = selectGifts(eligible, ans);
+  const subtitleParts = ['预算 ' + budget.short, scene, '3 款不踩雷推荐'];
+  const profile = [
+    { label: '送礼对象', value: target.short },
+    { label: '预算区间', value: budget.short },
+    { label: '对方偏好', value: DIM.pref[ans.pref] },
+    { label: '避坑需求', value: DIM.avoid[ans.avoid] },
+    { label: '送礼场景', value: scene },
+    { label: '额外需求', value: DIM.extra[ans.extra] }
+  ];
+  const gifts = picked.map(function (item) {
+    const parts = splitName(item.name);
+    return {
+      id: item.id,
+      name: item.name,
+      main: parts.main,
+      sub: parts.sub,
+      kicker: item.tag + ' · ' + target.resultLabel,
+      reason: item.reason,
+      pros: item.pros,
+      price: formatPrice(item.price),
+      tip: item.tip,
+      priceRange: item.price
+    };
+  });
+  return {
+    title: target.resultLabel + '的过年伴手礼',
+    subtitle: subtitleParts.join(' · '),
+    subtitleParts: subtitleParts,
+    profile: profile,
+    gifts: gifts,
+    avoid: buildAvoid(ans),
+    tips: buildTips(ans),
+    meta: {
+      eligibleCount: eligible.length,
+      fallbackCount: picked.filter(function (i) { return i.prefs.indexOf(ans.pref) === -1; }).length,
+      pickedIds: picked.map(function (i) { return i.id; }),
+      catalogSize: CATALOG.length
+    }
+  };
+}
+
+window.GiftEngine = {
+  DIM: DIM,
+  CATALOG: CATALOG,
+  QUESTION_KEYS: QUESTION_KEYS,
+  getEligible: getEligible,
+  buildResult: buildResult
+};
+
+/* ===== 页面交互 ===== */
+(function () {
+  'use strict';
+
+  const form = document.getElementById('quizForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const submitTitle = document.getElementById('submitTitle');
+  const submitHint = document.getElementById('submitHint');
+  const submitBtnText = document.getElementById('submitBtnText');
+  const progressCount = document.getElementById('progressCount');
+  const progressBar = document.getElementById('progressBar');
+  const progressTrack = document.getElementById('progressTrack');
+  const resultSection = document.getElementById('resultSection');
+  const resultTitle = document.getElementById('resultTitle');
+  const resultSub = document.getElementById('resultSub');
+  const resultProfile = document.getElementById('resultProfile');
+  const giftList = document.getElementById('giftList');
+  const avoidList = document.getElementById('avoidList');
+  const tipList = document.getElementById('tipList');
+  const quizSection = document.getElementById('quizSection');
+  if (!form || !submitBtn || !resultSection) return;
+
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const scrollBehavior = prefersReduced ? 'auto' : 'smooth';
+  const ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  let resultOpen = false;
+
+  function esc(value) {
+    return String(value).replace(/[&<>"']/g, function (ch) { return ESC_MAP[ch]; });
+  }
+
+  function getAnswers() {
+    const data = new FormData(form);
+    const ans = {};
+    QUESTION_KEYS.forEach(function (key) {
+      const value = data.get(key);
+      ans[key] = typeof value === 'string' ? value : '';
+    });
+    return ans;
+  }
+
+  function countAnswered(ans) {
+    return QUESTION_KEYS.filter(function (key) { return !!ans[key]; }).length;
+  }
+
+  function updateProgress() {
+    const ans = getAnswers();
+    const done = countAnswered(ans);
+    const left = QUESTION_KEYS.length - done;
+    progressCount.textContent = done + ' / ' + QUESTION_KEYS.length;
+    progressBar.style.width = (done / QUESTION_KEYS.length * 100) + '%';
+    progressTrack.setAttribute('aria-valuenow', String(done));
+    submitBtn.disabled = left > 0;
+
+    if (left > 0) {
+      submitTitle.textContent = '还差 ' + left + ' 题';
+      submitHint.textContent = '选完 6 题后，点击按钮生成专属清单';
+      submitBtnText.textContent = '生成我的送礼清单';
+    } else if (resultOpen) {
+      submitTitle.textContent = '专属清单已生成';
+      submitHint.textContent = '修改任一选项后结果会自动收起，再点一次即可更新';
+      submitBtnText.textContent = '重新生成清单';
+    } else {
+      submitTitle.textContent = '6 题已选完，可以生成了';
+      submitHint.textContent = '结果包含 3 款礼物、避雷清单和加分话术';
+      submitBtnText.textContent = '生成我的送礼清单';
+    }
+  }
+
+  function renderGift(gift, index) {
+    const rank = String(index + 1).padStart(2, '0');
+    const sub = gift.sub ? ' <small>（' + esc(gift.sub) + '）</small>' : '';
+    const pros = gift.pros.map(function (p) { return '<span>' + esc(p) + '</span>'; }).join('');
+    return '<article class="gift-card">' +
+      '<div class="gift-head">' +
+        '<span class="gift-index" aria-hidden="true">' + rank + '</span>' +
+        '<div class="gift-heading">' +
+          '<p class="gift-kicker">' + esc(gift.kicker) + '</p>' +
+          '<h5>' + esc(gift.main) + sub + '</h5>' +
+        '</div>' +
+        '<div class="gift-price"><span>参考价位</span><strong>' + esc(gift.price) + '</strong></div>' +
+      '</div>' +
+      '<dl class="gift-meta">' +
+        '<div class="meta-row"><dt>适合理由</dt><dd class="reason">' + esc(gift.reason) + '</dd></div>' +
+        '<div class="meta-row"><dt>优点</dt><dd><span class="pros">' + pros + '</span></dd></div>' +
+        '<div class="meta-row"><dt>购买小建议</dt><dd>' + esc(gift.tip) + '</dd></div>' +
+      '</dl>' +
+    '</article>';
+  }
+
+  function renderResult(result) {
+    resultTitle.textContent = result.title;
+    resultSub.setAttribute('aria-label', result.subtitle);
+    resultSub.innerHTML = result.subtitleParts.map(function (part) {
+      return '<span class="sub-piece">' + esc(part) + '</span>';
+    }).join('');
+    resultProfile.innerHTML = result.profile.map(function (p) {
+      return '<div class="profile-chip"><span>' + esc(p.label) + '</span><strong>' + esc(p.value) + '</strong></div>';
+    }).join('');
+    giftList.innerHTML = result.gifts.map(renderGift).join('');
+    avoidList.innerHTML = result.avoid.map(function (text) {
+      return '<li><span class="avoid-mark" aria-hidden="true">×</span><p>' + esc(text) + '</p></li>';
+    }).join('');
+    tipList.innerHTML = result.tips.map(function (t) {
+      return '<div class="tip-item"><span class="tip-tag">' + esc(t.tag) + '</span><p>' + esc(t.text) + '</p></div>';
+    }).join('');
+  }
+
+  function clearResult() {
+    resultOpen = false;
+    resultSection.classList.remove('is-visible');
+    resultSection.hidden = true;
+    updateProgress();
+  }
+
+  function handleChange(event) {
+    if (!event.target || !(event.target.name in DIM)) return;
+    if (resultOpen) clearResult();
+    else updateProgress();
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    const ans = getAnswers();
+    if (countAnswered(ans) < QUESTION_KEYS.length) {
+      updateProgress();
+      return;
+    }
+    renderResult(buildResult(ans));
+    resultOpen = true;
+    resultSection.classList.remove('is-visible');
+    resultSection.hidden = false;
+    void resultSection.offsetWidth;
+    resultSection.classList.add('is-visible');
+    updateProgress();
+    window.requestAnimationFrame(function () {
+      resultSection.scrollIntoView({ behavior: scrollBehavior, block: 'start' });
+    });
+  }
+
+  function resetQuiz() {
+    form.reset();
+    clearResult();
+    if (quizSection) quizSection.scrollIntoView({ behavior: scrollBehavior, block: 'start' });
+  }
+
+  form.addEventListener('change', handleChange);
+  form.addEventListener('submit', handleSubmit);
+  document.querySelectorAll('.reset-btn').forEach(function (btn) {
+    btn.addEventListener('click', resetQuiz);
+  });
+  updateProgress();
+})();
+
+</script>
+</body>
+</html>
